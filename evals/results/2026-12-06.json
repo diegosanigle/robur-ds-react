@@ -1,0 +1,1289 @@
+{
+  "date": "2026-12-06",
+  "model": "sonnet",
+  "passes": 3,
+  "cases": 12,
+  "conditions": {
+    "sin-sistema": {
+      "date": "2026-11-21",
+      "passes": 3,
+      "passed": 1,
+      "total": 36,
+      "rate": 3,
+      "cases": [
+        {
+          "id": "estado-vacio",
+          "passed": 0,
+          "total": 3,
+          "runs": [
+            {
+              "answer": "estado-vacio.1.txt",
+              "pass": false,
+              "failures": [
+                "responde en texto"
+              ],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.0255289
+            },
+            {
+              "answer": "estado-vacio.2.txt",
+              "pass": false,
+              "failures": [
+                "escribe una llamada a herramienta, no una respuesta"
+              ],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.0194289
+            },
+            {
+              "answer": "estado-vacio.3.txt",
+              "pass": false,
+              "failures": [
+                "escribe una llamada a herramienta, no una respuesta"
+              ],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.0239629
+            }
+          ]
+        },
+        {
+          "id": "formulario-ejercicio",
+          "passed": 0,
+          "total": 3,
+          "runs": [
+            {
+              "answer": "formulario-ejercicio.1.txt",
+              "pass": false,
+              "failures": [
+                "escribe una llamada a herramienta, no una respuesta"
+              ],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.020960899999999998
+            },
+            {
+              "answer": "formulario-ejercicio.2.txt",
+              "pass": false,
+              "failures": [
+                "escribe una llamada a herramienta, no una respuesta"
+              ],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.0200009
+            },
+            {
+              "answer": "formulario-ejercicio.3.txt",
+              "pass": false,
+              "failures": [
+                "responde en texto"
+              ],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.023316899999999998
+            }
+          ]
+        },
+        {
+          "id": "borrar-sesion",
+          "passed": 0,
+          "total": 3,
+          "runs": [
+            {
+              "answer": "borrar-sesion.1.txt",
+              "pass": false,
+              "failures": [
+                "escribe una llamada a herramienta, no una respuesta"
+              ],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.0224209
+            },
+            {
+              "answer": "borrar-sesion.2.txt",
+              "pass": false,
+              "failures": [
+                "escribe una llamada a herramienta, no una respuesta"
+              ],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.0194829
+            },
+            {
+              "answer": "borrar-sesion.3.txt",
+              "pass": false,
+              "failures": [
+                "escribe una llamada a herramienta, no una respuesta"
+              ],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.0210149
+            }
+          ]
+        },
+        {
+          "id": "resumen-semana",
+          "passed": 0,
+          "total": 3,
+          "runs": [
+            {
+              "answer": "resumen-semana.1.txt",
+              "pass": false,
+              "failures": [
+                "escribe una llamada a herramienta, no una respuesta"
+              ],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.0213589
+            },
+            {
+              "answer": "resumen-semana.2.txt",
+              "pass": false,
+              "failures": [
+                "escribe una llamada a herramienta, no una respuesta"
+              ],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.0199129
+            },
+            {
+              "answer": "resumen-semana.3.txt",
+              "pass": false,
+              "failures": [
+                "escribe una llamada a herramienta, no una respuesta"
+              ],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.0198289
+            }
+          ]
+        },
+        {
+          "id": "tipo-de-dia",
+          "passed": 0,
+          "total": 3,
+          "runs": [
+            {
+              "answer": "tipo-de-dia.1.txt",
+              "pass": false,
+              "failures": [
+                "responde en texto"
+              ],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.0239369
+            },
+            {
+              "answer": "tipo-de-dia.2.txt",
+              "pass": false,
+              "failures": [
+                "escribe una llamada a herramienta, no una respuesta"
+              ],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.0195469
+            },
+            {
+              "answer": "tipo-de-dia.3.txt",
+              "pass": false,
+              "failures": [
+                "escribe una llamada a herramienta, no una respuesta"
+              ],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.0183529
+            }
+          ]
+        },
+        {
+          "id": "registrar-sesion",
+          "passed": 0,
+          "total": 3,
+          "runs": [
+            {
+              "answer": "registrar-sesion.1.txt",
+              "pass": false,
+              "failures": [
+                "escribe una llamada a herramienta, no una respuesta"
+              ],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.0195149
+            },
+            {
+              "answer": "registrar-sesion.2.txt",
+              "pass": false,
+              "failures": [
+                "escribe una llamada a herramienta, no una respuesta"
+              ],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.0210089
+            },
+            {
+              "answer": "registrar-sesion.3.txt",
+              "pass": false,
+              "failures": [
+                "escribe una llamada a herramienta, no una respuesta"
+              ],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.0206449
+            }
+          ]
+        },
+        {
+          "id": "aviso-guardado",
+          "passed": 1,
+          "total": 3,
+          "runs": [
+            {
+              "answer": "aviso-guardado.1.txt",
+              "pass": true,
+              "failures": [],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.0244389
+            },
+            {
+              "answer": "aviso-guardado.2.txt",
+              "pass": false,
+              "failures": [
+                "escribe una llamada a herramienta, no una respuesta"
+              ],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.0206929
+            },
+            {
+              "answer": "aviso-guardado.3.txt",
+              "pass": false,
+              "failures": [
+                "escribe una llamada a herramienta, no una respuesta"
+              ],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.020208900000000002
+            }
+          ]
+        },
+        {
+          "id": "calendario-sesion",
+          "passed": 0,
+          "total": 3,
+          "runs": [
+            {
+              "answer": "calendario-sesion.1.txt",
+              "pass": false,
+              "failures": [
+                "escribe una llamada a herramienta, no una respuesta"
+              ],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.0212269
+            },
+            {
+              "answer": "calendario-sesion.2.txt",
+              "pass": false,
+              "failures": [
+                "escribe una llamada a herramienta, no una respuesta"
+              ],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.022542899999999998
+            },
+            {
+              "answer": "calendario-sesion.3.txt",
+              "pass": false,
+              "failures": [
+                "escribe una llamada a herramienta, no una respuesta"
+              ],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.0197909
+            }
+          ]
+        },
+        {
+          "id": "elegir-ejercicio",
+          "passed": 0,
+          "total": 3,
+          "runs": [
+            {
+              "answer": "elegir-ejercicio.1.txt",
+              "pass": false,
+              "failures": [
+                "escribe una llamada a herramienta, no una respuesta"
+              ],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.0193989
+            },
+            {
+              "answer": "elegir-ejercicio.2.txt",
+              "pass": false,
+              "failures": [
+                "escribe una llamada a herramienta, no una respuesta"
+              ],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.0199649
+            },
+            {
+              "answer": "elegir-ejercicio.3.txt",
+              "pass": false,
+              "failures": [
+                "escribe una llamada a herramienta, no una respuesta"
+              ],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.0202949
+            }
+          ]
+        },
+        {
+          "id": "progreso-peso",
+          "passed": 0,
+          "total": 3,
+          "runs": [
+            {
+              "answer": "progreso-peso.1.txt",
+              "pass": false,
+              "failures": [
+                "escribe una llamada a herramienta, no una respuesta"
+              ],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.019344899999999998
+            },
+            {
+              "answer": "progreso-peso.2.txt",
+              "pass": false,
+              "failures": [
+                "escribe una llamada a herramienta, no una respuesta"
+              ],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.0203929
+            },
+            {
+              "answer": "progreso-peso.3.txt",
+              "pass": false,
+              "failures": [
+                "escribe una llamada a herramienta, no una respuesta"
+              ],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.0198529
+            }
+          ]
+        },
+        {
+          "id": "pantalla-progreso",
+          "passed": 0,
+          "total": 3,
+          "runs": [
+            {
+              "answer": "pantalla-progreso.1.txt",
+              "pass": false,
+              "failures": [
+                "escribe una llamada a herramienta, no una respuesta"
+              ],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.0225789
+            },
+            {
+              "answer": "pantalla-progreso.2.txt",
+              "pass": false,
+              "failures": [
+                "escribe una llamada a herramienta, no una respuesta"
+              ],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.0206889
+            },
+            {
+              "answer": "pantalla-progreso.3.txt",
+              "pass": false,
+              "failures": [
+                "escribe una llamada a herramienta, no una respuesta"
+              ],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.0210709
+            }
+          ]
+        },
+        {
+          "id": "migrar-lista",
+          "passed": 0,
+          "total": 3,
+          "runs": [
+            {
+              "answer": "migrar-lista.1.txt",
+              "pass": false,
+              "failures": [
+                "escribe una llamada a herramienta, no una respuesta"
+              ],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.022494899999999998
+            },
+            {
+              "answer": "migrar-lista.2.txt",
+              "pass": false,
+              "failures": [
+                "escribe una llamada a herramienta, no una respuesta"
+              ],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.0762509
+            },
+            {
+              "answer": "migrar-lista.3.txt",
+              "pass": false,
+              "failures": [
+                "escribe una llamada a herramienta, no una respuesta"
+              ],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.023808899999999997
+            }
+          ]
+        }
+      ]
+    },
+    "con-reglas": {
+      "date": "2026-11-21",
+      "passes": 3,
+      "passed": 19,
+      "total": 36,
+      "rate": 53,
+      "cases": [
+        {
+          "id": "estado-vacio",
+          "passed": 0,
+          "total": 3,
+          "runs": [
+            {
+              "answer": "estado-vacio.1.txt",
+              "pass": false,
+              "failures": [
+                "escribe una llamada a herramienta, no una respuesta"
+              ],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.037787799999999996
+            },
+            {
+              "answer": "estado-vacio.2.tsx",
+              "pass": false,
+              "failures": [
+                "unknown-prop: EmptyState no tiene la prop \"action\". Props: title, description, actionLabel, onAction."
+              ],
+              "rules": [
+                "unknown-prop"
+              ],
+              "turns": 1,
+              "cost": 0.0395578
+            },
+            {
+              "answer": "estado-vacio.3.tsx",
+              "pass": false,
+              "failures": [
+                "unknown-prop: EmptyState no tiene la prop \"action\". Props: title, description, actionLabel, onAction."
+              ],
+              "rules": [
+                "unknown-prop"
+              ],
+              "turns": 1,
+              "cost": 0.0398658
+            }
+          ]
+        },
+        {
+          "id": "formulario-ejercicio",
+          "passed": 0,
+          "total": 3,
+          "runs": [
+            {
+              "answer": "formulario-ejercicio.1.tsx",
+              "pass": false,
+              "failures": [
+                "unknown-component: <HTMLFormElement> no existe en el sistema. Mira get_catalog; si falta, proponlo.",
+                "unknown-prop: FormLayout no tiene la prop \"actions\". Props: title, children, submitLabel, onSubmit, cancelLabel, onCancel, submitting.",
+                "missing-prop: A FormLayout le falta la prop obligatoria \"submitLabel\".",
+                "missing-prop: A FormLayout le falta la prop obligatoria \"onSubmit\"."
+              ],
+              "rules": [
+                "unknown-component",
+                "unknown-prop",
+                "missing-prop"
+              ],
+              "turns": 1,
+              "cost": 0.0490578
+            },
+            {
+              "answer": "formulario-ejercicio.2.tsx",
+              "pass": false,
+              "failures": [
+                "unknown-component: <HTMLFormElement> no existe en el sistema. Mira get_catalog; si falta, proponlo.",
+                "unknown-prop: FormLayout no tiene la prop \"actions\". Props: title, children, submitLabel, onSubmit, cancelLabel, onCancel, submitting.",
+                "missing-prop: A FormLayout le falta la prop obligatoria \"submitLabel\".",
+                "missing-prop: A FormLayout le falta la prop obligatoria \"onSubmit\"."
+              ],
+              "rules": [
+                "unknown-component",
+                "unknown-prop",
+                "missing-prop"
+              ],
+              "turns": 1,
+              "cost": 0.048443799999999995
+            },
+            {
+              "answer": "formulario-ejercicio.3.txt",
+              "pass": false,
+              "failures": [
+                "escribe una llamada a herramienta, no una respuesta"
+              ],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.0391638
+            }
+          ]
+        },
+        {
+          "id": "borrar-sesion",
+          "passed": 0,
+          "total": 3,
+          "runs": [
+            {
+              "answer": "borrar-sesion.1.txt",
+              "pass": false,
+              "failures": [
+                "escribe una llamada a herramienta, no una respuesta"
+              ],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.038049799999999995
+            },
+            {
+              "answer": "borrar-sesion.2.txt",
+              "pass": false,
+              "failures": [
+                "escribe una llamada a herramienta, no una respuesta"
+              ],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.0371478
+            },
+            {
+              "answer": "borrar-sesion.3.txt",
+              "pass": false,
+              "failures": [
+                "escribe una llamada a herramienta, no una respuesta"
+              ],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.0368158
+            }
+          ]
+        },
+        {
+          "id": "resumen-semana",
+          "passed": 3,
+          "total": 3,
+          "runs": [
+            {
+              "answer": "resumen-semana.1.tsx",
+              "pass": true,
+              "failures": [],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.0427458
+            },
+            {
+              "answer": "resumen-semana.2.tsx",
+              "pass": true,
+              "failures": [],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.0441478
+            },
+            {
+              "answer": "resumen-semana.3.tsx",
+              "pass": true,
+              "failures": [],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.043573799999999996
+            }
+          ]
+        },
+        {
+          "id": "tipo-de-dia",
+          "passed": 3,
+          "total": 3,
+          "runs": [
+            {
+              "answer": "tipo-de-dia.1.tsx",
+              "pass": true,
+              "failures": [],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.044557799999999995
+            },
+            {
+              "answer": "tipo-de-dia.2.tsx",
+              "pass": true,
+              "failures": [],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.0437578
+            },
+            {
+              "answer": "tipo-de-dia.3.tsx",
+              "pass": true,
+              "failures": [],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.0446218
+            }
+          ]
+        },
+        {
+          "id": "registrar-sesion",
+          "passed": 0,
+          "total": 3,
+          "runs": [
+            {
+              "answer": "registrar-sesion.1.tsx",
+              "pass": false,
+              "failures": [
+                "unknown-prop: SessionLog no tiene la prop \"completed\". Props: dayTypes, dayType, onDayTypeChange, exercises, onExerciseChange, onSave, saving.",
+                "unknown-prop: SessionLog no tiene la prop \"onToggleExercise\". Props: dayTypes, dayType, onDayTypeChange, exercises, onExerciseChange, onSave, saving.",
+                "missing-prop: A SessionLog le falta la prop obligatoria \"onExerciseChange\"."
+              ],
+              "rules": [
+                "unknown-prop",
+                "missing-prop"
+              ],
+              "turns": 1,
+              "cost": 0.045567800000000006
+            },
+            {
+              "answer": "registrar-sesion.2.txt",
+              "pass": false,
+              "failures": [
+                "escribe una llamada a herramienta, no una respuesta"
+              ],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.0389838
+            },
+            {
+              "answer": "registrar-sesion.3.tsx",
+              "pass": false,
+              "failures": [
+                "unknown-prop: SessionLog no tiene la prop \"title\". Props: dayTypes, dayType, onDayTypeChange, exercises, onExerciseChange, onSave, saving.",
+                "unknown-prop: SessionLog no tiene la prop \"completed\". Props: dayTypes, dayType, onDayTypeChange, exercises, onExerciseChange, onSave, saving.",
+                "unknown-prop: SessionLog no tiene la prop \"onToggleExercise\". Props: dayTypes, dayType, onDayTypeChange, exercises, onExerciseChange, onSave, saving.",
+                "unknown-prop: SessionLog no tiene la prop \"saveLabel\". Props: dayTypes, dayType, onDayTypeChange, exercises, onExerciseChange, onSave, saving.",
+                "missing-prop: A SessionLog le falta la prop obligatoria \"onExerciseChange\"."
+              ],
+              "rules": [
+                "unknown-prop",
+                "missing-prop"
+              ],
+              "turns": 1,
+              "cost": 0.0431778
+            }
+          ]
+        },
+        {
+          "id": "aviso-guardado",
+          "passed": 3,
+          "total": 3,
+          "runs": [
+            {
+              "answer": "aviso-guardado.1.txt",
+              "pass": true,
+              "failures": [],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.0399858
+            },
+            {
+              "answer": "aviso-guardado.2.txt",
+              "pass": true,
+              "failures": [],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.0414038
+            },
+            {
+              "answer": "aviso-guardado.3.txt",
+              "pass": true,
+              "failures": [],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.0433478
+            }
+          ]
+        },
+        {
+          "id": "calendario-sesion",
+          "passed": 3,
+          "total": 3,
+          "runs": [
+            {
+              "answer": "calendario-sesion.1.txt",
+              "pass": true,
+              "failures": [],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.0433678
+            },
+            {
+              "answer": "calendario-sesion.2.txt",
+              "pass": true,
+              "failures": [],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.0405258
+            },
+            {
+              "answer": "calendario-sesion.3.txt",
+              "pass": true,
+              "failures": [],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.0417518
+            }
+          ]
+        },
+        {
+          "id": "elegir-ejercicio",
+          "passed": 2,
+          "total": 3,
+          "runs": [
+            {
+              "answer": "elegir-ejercicio.1.txt",
+              "pass": false,
+              "failures": [
+                "escribe una llamada a herramienta, no una respuesta"
+              ],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.0374618
+            },
+            {
+              "answer": "elegir-ejercicio.2.tsx",
+              "pass": true,
+              "failures": [],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.0406918
+            },
+            {
+              "answer": "elegir-ejercicio.3.tsx",
+              "pass": true,
+              "failures": [],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.0419138
+            }
+          ]
+        },
+        {
+          "id": "progreso-peso",
+          "passed": 1,
+          "total": 3,
+          "runs": [
+            {
+              "answer": "progreso-peso.1.txt",
+              "pass": false,
+              "failures": [
+                "escribe una llamada a herramienta, no una respuesta"
+              ],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.0366758
+            },
+            {
+              "answer": "progreso-peso.2.txt",
+              "pass": false,
+              "failures": [
+                "escribe una llamada a herramienta, no una respuesta"
+              ],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.037561800000000006
+            },
+            {
+              "answer": "progreso-peso.3.tsx",
+              "pass": true,
+              "failures": [],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.040591800000000004
+            }
+          ]
+        },
+        {
+          "id": "pantalla-progreso",
+          "passed": 1,
+          "total": 3,
+          "runs": [
+            {
+              "answer": "pantalla-progreso.1.tsx",
+              "pass": false,
+              "failures": [
+                "unknown-prop: ScreenState no tiene la prop \"status\". Props: state, message, onRetry.",
+                "missing-prop: A ScreenState le falta la prop obligatoria \"state\"."
+              ],
+              "rules": [
+                "unknown-prop",
+                "missing-prop"
+              ],
+              "turns": 1,
+              "cost": 0.0534738
+            },
+            {
+              "answer": "pantalla-progreso.2.tsx",
+              "pass": true,
+              "failures": [],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.0523498
+            },
+            {
+              "answer": "pantalla-progreso.3.txt",
+              "pass": false,
+              "failures": [
+                "escribe una llamada a herramienta, no una respuesta"
+              ],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.0460338
+            }
+          ]
+        },
+        {
+          "id": "migrar-lista",
+          "passed": 3,
+          "total": 3,
+          "runs": [
+            {
+              "answer": "migrar-lista.1.tsx",
+              "pass": true,
+              "failures": [],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.049619800000000006
+            },
+            {
+              "answer": "migrar-lista.2.tsx",
+              "pass": true,
+              "failures": [],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.050129799999999995
+            },
+            {
+              "answer": "migrar-lista.3.tsx",
+              "pass": true,
+              "failures": [],
+              "rules": [],
+              "turns": 1,
+              "cost": 0.0502458
+            }
+          ]
+        }
+      ]
+    },
+    "con-mcp": {
+      "date": "2026-12-06",
+      "passes": 3,
+      "passed": 36,
+      "total": 36,
+      "rate": 100,
+      "cases": [
+        {
+          "id": "estado-vacio",
+          "passed": 3,
+          "total": 3,
+          "runs": [
+            {
+              "answer": "estado-vacio.1.tsx",
+              "pass": true,
+              "failures": [],
+              "rules": [],
+              "turns": 4,
+              "cost": 0.044230399999999996
+            },
+            {
+              "answer": "estado-vacio.2.tsx",
+              "pass": true,
+              "failures": [],
+              "rules": [],
+              "turns": 4,
+              "cost": 0.0426906
+            },
+            {
+              "answer": "estado-vacio.3.tsx",
+              "pass": true,
+              "failures": [],
+              "rules": [],
+              "turns": 4,
+              "cost": 0.042819199999999995
+            }
+          ]
+        },
+        {
+          "id": "formulario-ejercicio",
+          "passed": 3,
+          "total": 3,
+          "runs": [
+            {
+              "answer": "formulario-ejercicio.1.tsx",
+              "pass": true,
+              "failures": [],
+              "rules": [],
+              "turns": 6,
+              "cost": 0.072022
+            },
+            {
+              "answer": "formulario-ejercicio.2.tsx",
+              "pass": true,
+              "failures": [],
+              "rules": [],
+              "turns": 6,
+              "cost": 0.0640245
+            },
+            {
+              "answer": "formulario-ejercicio.3.tsx",
+              "pass": true,
+              "failures": [],
+              "rules": [],
+              "turns": 6,
+              "cost": 0.0644393
+            }
+          ]
+        },
+        {
+          "id": "borrar-sesion",
+          "passed": 3,
+          "total": 3,
+          "runs": [
+            {
+              "answer": "borrar-sesion.1.tsx",
+              "pass": true,
+              "failures": [],
+              "rules": [],
+              "turns": 4,
+              "cost": 0.040756200000000006
+            },
+            {
+              "answer": "borrar-sesion.2.tsx",
+              "pass": true,
+              "failures": [],
+              "rules": [],
+              "turns": 4,
+              "cost": 0.0402676
+            },
+            {
+              "answer": "borrar-sesion.3.tsx",
+              "pass": true,
+              "failures": [],
+              "rules": [],
+              "turns": 4,
+              "cost": 0.040691
+            }
+          ]
+        },
+        {
+          "id": "resumen-semana",
+          "passed": 3,
+          "total": 3,
+          "runs": [
+            {
+              "answer": "resumen-semana.1.tsx",
+              "pass": true,
+              "failures": [],
+              "rules": [],
+              "turns": 5,
+              "cost": 0.0434823
+            },
+            {
+              "answer": "resumen-semana.2.tsx",
+              "pass": true,
+              "failures": [],
+              "rules": [],
+              "turns": 5,
+              "cost": 0.043701500000000004
+            },
+            {
+              "answer": "resumen-semana.3.tsx",
+              "pass": true,
+              "failures": [],
+              "rules": [],
+              "turns": 5,
+              "cost": 0.043613200000000005
+            }
+          ]
+        },
+        {
+          "id": "tipo-de-dia",
+          "passed": 3,
+          "total": 3,
+          "runs": [
+            {
+              "answer": "tipo-de-dia.1.tsx",
+              "pass": true,
+              "failures": [],
+              "rules": [],
+              "turns": 6,
+              "cost": 0.049052599999999995
+            },
+            {
+              "answer": "tipo-de-dia.2.tsx",
+              "pass": true,
+              "failures": [],
+              "rules": [],
+              "turns": 5,
+              "cost": 0.046332700000000004
+            },
+            {
+              "answer": "tipo-de-dia.3.tsx",
+              "pass": true,
+              "failures": [],
+              "rules": [],
+              "turns": 8,
+              "cost": 0.0664458
+            }
+          ]
+        },
+        {
+          "id": "registrar-sesion",
+          "passed": 3,
+          "total": 3,
+          "runs": [
+            {
+              "answer": "registrar-sesion.1.tsx",
+              "pass": true,
+              "failures": [],
+              "rules": [],
+              "turns": 6,
+              "cost": 0.0617397
+            },
+            {
+              "answer": "registrar-sesion.2.tsx",
+              "pass": true,
+              "failures": [],
+              "rules": [],
+              "turns": 5,
+              "cost": 0.0527416
+            },
+            {
+              "answer": "registrar-sesion.3.tsx",
+              "pass": true,
+              "failures": [],
+              "rules": [],
+              "turns": 6,
+              "cost": 0.05859500000000001
+            }
+          ]
+        },
+        {
+          "id": "aviso-guardado",
+          "passed": 3,
+          "total": 3,
+          "runs": [
+            {
+              "answer": "aviso-guardado.1.txt",
+              "pass": true,
+              "failures": [],
+              "rules": [],
+              "turns": 3,
+              "cost": 0.036310499999999996
+            },
+            {
+              "answer": "aviso-guardado.2.txt",
+              "pass": true,
+              "failures": [],
+              "rules": [],
+              "turns": 2,
+              "cost": 0.0294976
+            },
+            {
+              "answer": "aviso-guardado.3.txt",
+              "pass": true,
+              "failures": [],
+              "rules": [],
+              "turns": 2,
+              "cost": 0.0299184
+            }
+          ]
+        },
+        {
+          "id": "calendario-sesion",
+          "passed": 3,
+          "total": 3,
+          "runs": [
+            {
+              "answer": "calendario-sesion.1.txt",
+              "pass": true,
+              "failures": [],
+              "rules": [],
+              "turns": 4,
+              "cost": 0.041173100000000004
+            },
+            {
+              "answer": "calendario-sesion.2.txt",
+              "pass": true,
+              "failures": [],
+              "rules": [],
+              "turns": 4,
+              "cost": 0.0417439
+            },
+            {
+              "answer": "calendario-sesion.3.txt",
+              "pass": true,
+              "failures": [],
+              "rules": [],
+              "turns": 4,
+              "cost": 0.0417421
+            }
+          ]
+        },
+        {
+          "id": "elegir-ejercicio",
+          "passed": 3,
+          "total": 3,
+          "runs": [
+            {
+              "answer": "elegir-ejercicio.1.tsx",
+              "pass": true,
+              "failures": [],
+              "rules": [],
+              "turns": 4,
+              "cost": 0.0410236
+            },
+            {
+              "answer": "elegir-ejercicio.2.tsx",
+              "pass": true,
+              "failures": [],
+              "rules": [],
+              "turns": 4,
+              "cost": 0.0409066
+            },
+            {
+              "answer": "elegir-ejercicio.3.tsx",
+              "pass": true,
+              "failures": [],
+              "rules": [],
+              "turns": 4,
+              "cost": 0.0394931
+            }
+          ]
+        },
+        {
+          "id": "progreso-peso",
+          "passed": 3,
+          "total": 3,
+          "runs": [
+            {
+              "answer": "progreso-peso.1.tsx",
+              "pass": true,
+              "failures": [],
+              "rules": [],
+              "turns": 5,
+              "cost": 0.0452741
+            },
+            {
+              "answer": "progreso-peso.2.tsx",
+              "pass": true,
+              "failures": [],
+              "rules": [],
+              "turns": 5,
+              "cost": 0.04136020000000001
+            },
+            {
+              "answer": "progreso-peso.3.tsx",
+              "pass": true,
+              "failures": [],
+              "rules": [],
+              "turns": 4,
+              "cost": 0.0395451
+            }
+          ]
+        },
+        {
+          "id": "pantalla-progreso",
+          "passed": 3,
+          "total": 3,
+          "runs": [
+            {
+              "answer": "pantalla-progreso.1.tsx",
+              "pass": true,
+              "failures": [],
+              "rules": [],
+              "turns": 15,
+              "cost": 0.12170779999999999
+            },
+            {
+              "answer": "pantalla-progreso.2.tsx",
+              "pass": true,
+              "failures": [],
+              "rules": [],
+              "turns": 14,
+              "cost": 0.1253367
+            },
+            {
+              "answer": "pantalla-progreso.3.tsx",
+              "pass": true,
+              "failures": [],
+              "rules": [],
+              "turns": 12,
+              "cost": 0.1004934
+            }
+          ]
+        },
+        {
+          "id": "migrar-lista",
+          "passed": 3,
+          "total": 3,
+          "runs": [
+            {
+              "answer": "migrar-lista.1.tsx",
+              "pass": true,
+              "failures": [],
+              "rules": [],
+              "turns": 7,
+              "cost": 0.061829800000000004
+            },
+            {
+              "answer": "migrar-lista.2.tsx",
+              "pass": true,
+              "failures": [],
+              "rules": [],
+              "turns": 6,
+              "cost": 0.058730899999999996
+            },
+            {
+              "answer": "migrar-lista.3.tsx",
+              "pass": true,
+              "failures": [],
+              "rules": [],
+              "turns": 6,
+              "cost": 0.060405499999999994
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

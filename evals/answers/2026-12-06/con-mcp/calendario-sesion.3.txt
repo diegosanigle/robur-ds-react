@@ -1,0 +1,13 @@
+Falta una pieza: un selector de fecha o calendario (DatePicker / Calendar).
+
+Por qué no se puede resolver con lo que hay:
+- WeekStrip solo muestra la semana en curso y no es interactivo. Su contrato dice que no sirve para semanas pasadas.
+- HeatmapYear es una visualización por semana ISO, no permite elegir un día.
+- Input es para texto o cifras. Usarlo con type="date" sería saltarse el sistema, y el calendario nativo no usa los tokens de Robur.
+- Chip y Select no sirven para elegir entre cientos de días.
+
+Propuesta:
+1. Componente `Calendar`: rejilla mensual de lunes a domingo (L, M, X, J, V, S, D) con navegación entre meses. Props: `value`, `onChange`, `max` (para impedir fechas futuras, útil en sesiones pasadas) y `markedDays` (días con sesión, con marca neutra, nunca roja para los días sin sesión).
+2. Componente `DatePicker`: campo con etiqueta, por ejemplo «Día de la sesión», que abre el `Calendar` dentro de un `Sheet`.
+3. Accesibilidad: rejilla con role="grid", cada día con su nombre completo («martes 3 de noviembre, con sesión»), navegación con flechas y foco visible con el token `focus.ring`.
+4. Tokens: reutilizar los existentes (`bg.action` para el día elegido, `text.on-action`, `border.control`, `radius.md`). No hacen falta tokens nuevos.

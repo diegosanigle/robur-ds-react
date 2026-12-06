@@ -13,7 +13,7 @@ export interface LineChartProps {
 
 const LINE = { primary: 'text-data-1', secondary: 'text-data-2' }
 const DOT = { primary: 'bg-data-1', secondary: 'bg-data-2' }
-const number = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1 })
+const number = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1, useGrouping: true })
 
 export function LineChart({ title, data, variant = 'surface', series = 'primary' }: LineChartProps) {
   const muted = variant === 'inverse' ? 'text-on-inverse-muted' : 'text-tertiary'

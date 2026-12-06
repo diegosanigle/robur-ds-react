@@ -1,0 +1,16 @@
+Falta una pieza para esto: el Design System de Robur no tiene un componente de aviso temporal (toast o snackbar).
+
+Lo que hay no sirve:
+- Sheet es una hoja modal y bloquea la pantalla.
+- ConfirmSheet pide confirmación antes de una acción irreversible.
+- Card, con un temporizador encima, sería una pieza inventada a mano, sin rol ni anuncio accesible.
+
+Propongo añadir un componente `Toast`:
+- Props: `message: string`, `tone?: "success" | "error"`, `duration?: number` (por defecto 4000 ms), `onDismiss: () => void`.
+- Se muestra con `role="status"` y `aria-live="polite"`, anclado sobre `BottomNav`.
+- Se cierra solo al pasar `duration`. Se pausa mientras tiene el foco o el cursor encima.
+- Incluye un botón de cierre manual con un `Icon`.
+- Texto sugerido para este caso: «Sesión guardada».
+- Hacen falta tokens de sombra y de fondo para una superficie flotante. Es posible que ya existan `bg-inverse` y `shadow-*`, pero hay que confirmarlo al definir el contrato.
+
+Cuando el contrato exista en `tokens/` y se genere, escribo el componente con él.

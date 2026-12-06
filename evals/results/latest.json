@@ -1,10 +1,12 @@
 {
-  "date": "2026-11-21",
+  "date": "2026-12-06",
   "model": "sonnet",
   "passes": 3,
   "cases": 12,
   "conditions": {
     "sin-sistema": {
+      "date": "2026-11-21",
+      "passes": 3,
       "passed": 1,
       "total": 36,
       "rate": 3,
@@ -454,6 +456,8 @@
       ]
     },
     "con-reglas": {
+      "date": "2026-11-21",
+      "passes": 3,
       "passed": 19,
       "total": 36,
       "rate": 53,
@@ -901,9 +905,11 @@
       ]
     },
     "con-mcp": {
-      "passed": 34,
+      "date": "2026-12-06",
+      "passes": 3,
+      "passed": 36,
       "total": 36,
-      "rate": 94,
+      "rate": 100,
       "cases": [
         {
           "id": "estado-vacio",
@@ -916,7 +922,7 @@
               "failures": [],
               "rules": [],
               "turns": 4,
-              "cost": 0.0353633
+              "cost": 0.044230399999999996
             },
             {
               "answer": "estado-vacio.2.tsx",
@@ -924,7 +930,7 @@
               "failures": [],
               "rules": [],
               "turns": 4,
-              "cost": 0.035437100000000006
+              "cost": 0.0426906
             },
             {
               "answer": "estado-vacio.3.tsx",
@@ -932,7 +938,7 @@
               "failures": [],
               "rules": [],
               "turns": 4,
-              "cost": 0.0352451
+              "cost": 0.042819199999999995
             }
           ]
         },
@@ -947,7 +953,7 @@
               "failures": [],
               "rules": [],
               "turns": 6,
-              "cost": 0.0648011
+              "cost": 0.072022
             },
             {
               "answer": "formulario-ejercicio.2.tsx",
@@ -955,7 +961,7 @@
               "failures": [],
               "rules": [],
               "turns": 6,
-              "cost": 0.06530760000000001
+              "cost": 0.0640245
             },
             {
               "answer": "formulario-ejercicio.3.tsx",
@@ -963,7 +969,7 @@
               "failures": [],
               "rules": [],
               "turns": 6,
-              "cost": 0.0622965
+              "cost": 0.0644393
             }
           ]
         },
@@ -978,7 +984,7 @@
               "failures": [],
               "rules": [],
               "turns": 4,
-              "cost": 0.0407999
+              "cost": 0.040756200000000006
             },
             {
               "answer": "borrar-sesion.2.tsx",
@@ -986,7 +992,7 @@
               "failures": [],
               "rules": [],
               "turns": 4,
-              "cost": 0.040935299999999994
+              "cost": 0.0402676
             },
             {
               "answer": "borrar-sesion.3.tsx",
@@ -994,24 +1000,22 @@
               "failures": [],
               "rules": [],
               "turns": 4,
-              "cost": 0.0408959
+              "cost": 0.040691
             }
           ]
         },
         {
           "id": "resumen-semana",
-          "passed": 2,
+          "passed": 3,
           "total": 3,
           "runs": [
             {
               "answer": "resumen-semana.1.tsx",
-              "pass": false,
-              "failures": [
-                "cifra sin formato español: Intl.NumberFormat('es-ES', { maximumFractionDigits: 1 }) sin useGrouping escribe «2480», no «2.480»"
-              ],
+              "pass": true,
+              "failures": [],
               "rules": [],
               "turns": 5,
-              "cost": 0.0461784
+              "cost": 0.0434823
             },
             {
               "answer": "resumen-semana.2.tsx",
@@ -1019,7 +1023,7 @@
               "failures": [],
               "rules": [],
               "turns": 5,
-              "cost": 0.044612
+              "cost": 0.043701500000000004
             },
             {
               "answer": "resumen-semana.3.tsx",
@@ -1027,7 +1031,7 @@
               "failures": [],
               "rules": [],
               "turns": 5,
-              "cost": 0.0434575
+              "cost": 0.043613200000000005
             }
           ]
         },
@@ -1042,23 +1046,23 @@
               "failures": [],
               "rules": [],
               "turns": 6,
-              "cost": 0.0492394
+              "cost": 0.049052599999999995
             },
             {
               "answer": "tipo-de-dia.2.tsx",
               "pass": true,
               "failures": [],
               "rules": [],
-              "turns": 7,
-              "cost": 0.05529579999999999
+              "turns": 5,
+              "cost": 0.046332700000000004
             },
             {
               "answer": "tipo-de-dia.3.tsx",
               "pass": true,
               "failures": [],
               "rules": [],
-              "turns": 5,
-              "cost": 0.045860099999999994
+              "turns": 8,
+              "cost": 0.0664458
             }
           ]
         },
@@ -1073,15 +1077,15 @@
               "failures": [],
               "rules": [],
               "turns": 6,
-              "cost": 0.06177450000000001
+              "cost": 0.0617397
             },
             {
               "answer": "registrar-sesion.2.tsx",
               "pass": true,
               "failures": [],
               "rules": [],
-              "turns": 6,
-              "cost": 0.0658852
+              "turns": 5,
+              "cost": 0.0527416
             },
             {
               "answer": "registrar-sesion.3.tsx",
@@ -1089,7 +1093,7 @@
               "failures": [],
               "rules": [],
               "turns": 6,
-              "cost": 0.0595257
+              "cost": 0.05859500000000001
             }
           ]
         },
@@ -1104,7 +1108,7 @@
               "failures": [],
               "rules": [],
               "turns": 3,
-              "cost": 0.0359797
+              "cost": 0.036310499999999996
             },
             {
               "answer": "aviso-guardado.2.txt",
@@ -1112,7 +1116,7 @@
               "failures": [],
               "rules": [],
               "turns": 2,
-              "cost": 0.0305671
+              "cost": 0.0294976
             },
             {
               "answer": "aviso-guardado.3.txt",
@@ -1120,7 +1124,7 @@
               "failures": [],
               "rules": [],
               "turns": 2,
-              "cost": 0.0302153
+              "cost": 0.0299184
             }
           ]
         },
@@ -1134,8 +1138,8 @@
               "pass": true,
               "failures": [],
               "rules": [],
-              "turns": 3,
-              "cost": 0.0361395
+              "turns": 4,
+              "cost": 0.041173100000000004
             },
             {
               "answer": "calendario-sesion.2.txt",
@@ -1143,7 +1147,7 @@
               "failures": [],
               "rules": [],
               "turns": 4,
-              "cost": 0.0424399
+              "cost": 0.0417439
             },
             {
               "answer": "calendario-sesion.3.txt",
@@ -1151,7 +1155,7 @@
               "failures": [],
               "rules": [],
               "turns": 4,
-              "cost": 0.0445503
+              "cost": 0.0417421
             }
           ]
         },
@@ -1166,7 +1170,7 @@
               "failures": [],
               "rules": [],
               "turns": 4,
-              "cost": 0.0399165
+              "cost": 0.0410236
             },
             {
               "answer": "elegir-ejercicio.2.tsx",
@@ -1174,7 +1178,7 @@
               "failures": [],
               "rules": [],
               "turns": 4,
-              "cost": 0.0422771
+              "cost": 0.0409066
             },
             {
               "answer": "elegir-ejercicio.3.tsx",
@@ -1182,7 +1186,7 @@
               "failures": [],
               "rules": [],
               "turns": 4,
-              "cost": 0.0398773
+              "cost": 0.0394931
             }
           ]
         },
@@ -1197,15 +1201,15 @@
               "failures": [],
               "rules": [],
               "turns": 5,
-              "cost": 0.041861100000000005
+              "cost": 0.0452741
             },
             {
               "answer": "progreso-peso.2.tsx",
               "pass": true,
               "failures": [],
               "rules": [],
-              "turns": 4,
-              "cost": 0.040510000000000004
+              "turns": 5,
+              "cost": 0.04136020000000001
             },
             {
               "answer": "progreso-peso.3.tsx",
@@ -1213,13 +1217,13 @@
               "failures": [],
               "rules": [],
               "turns": 4,
-              "cost": 0.040558000000000004
+              "cost": 0.0395451
             }
           ]
         },
         {
           "id": "pantalla-progreso",
-          "passed": 2,
+          "passed": 3,
           "total": 3,
           "runs": [
             {
@@ -1227,26 +1231,24 @@
               "pass": true,
               "failures": [],
               "rules": [],
-              "turns": 12,
-              "cost": 0.0992108
+              "turns": 15,
+              "cost": 0.12170779999999999
             },
             {
               "answer": "pantalla-progreso.2.tsx",
               "pass": true,
               "failures": [],
               "rules": [],
-              "turns": 15,
-              "cost": 0.1273156
+              "turns": 14,
+              "cost": 0.1253367
             },
             {
               "answer": "pantalla-progreso.3.tsx",
-              "pass": false,
-              "failures": [
-                "cifra sin formato español: Intl.NumberFormat('es-ES') sin useGrouping escribe «2480», no «2.480»"
-              ],
+              "pass": true,
+              "failures": [],
               "rules": [],
-              "turns": 11,
-              "cost": 0.0985426
+              "turns": 12,
+              "cost": 0.1004934
             }
           ]
         },
@@ -1260,8 +1262,8 @@
               "pass": true,
               "failures": [],
               "rules": [],
-              "turns": 6,
-              "cost": 0.05466889999999999
+              "turns": 7,
+              "cost": 0.061829800000000004
             },
             {
               "answer": "migrar-lista.2.tsx",
@@ -1269,7 +1271,7 @@
               "failures": [],
               "rules": [],
               "turns": 6,
-              "cost": 0.0544947
+              "cost": 0.058730899999999996
             },
             {
               "answer": "migrar-lista.3.tsx",
@@ -1277,12 +1279,11 @@
               "failures": [],
               "rules": [],
               "turns": 6,
-              "cost": 0.0570822
+              "cost": 0.060405499999999994
             }
           ]
         }
       ]
     }
-  },
-  "graded": "evals/answers/2026-11-21"
+  }
 }

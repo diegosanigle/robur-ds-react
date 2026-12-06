@@ -12,7 +12,7 @@ export interface BarChartProps {
 }
 
 const SERIES = { primary: 'bg-data-1', secondary: 'bg-data-2' }
-const number = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1 })
+const number = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1, useGrouping: true })
 
 export function BarChart({ title, data, variant = 'surface', series = 'primary' }: BarChartProps) {
   const muted = variant === 'inverse' ? 'text-on-inverse-muted' : 'text-tertiary'

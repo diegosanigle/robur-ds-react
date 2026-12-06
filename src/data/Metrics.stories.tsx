@@ -18,7 +18,7 @@ const Section = ({ title, children }: { title: string; children: React.ReactNode
   </section>
 )
 
-const number = (value: number | null | undefined) => (value === null || value === undefined ? '—' : value.toLocaleString('es-ES'))
+const number = (value: number | null | undefined) => (value === null || value === undefined ? '—' : value.toLocaleString('es-ES', { useGrouping: true }))
 
 /** La última medición del sistema. Se actualiza con `npm run metrics`; ningún número se escribe a mano. */
 export const Resumen: Story = {

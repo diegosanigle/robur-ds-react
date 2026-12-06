@@ -1,0 +1,12 @@
+Falta una pieza: no hay Toast, Snackbar ni ningún aviso temporal en el catálogo de Robur DS. Sheet es modal y exige que la persona lo cierre, y Card es una superficie estática. Montar el aviso a mano con un <div>, estilos propios y un temporizador rompería la regla «usa lo que hay».
+
+Propongo añadir un componente `Toast`:
+- Props: `message` (string), `open` (boolean), `onClose` (function) y `duration` (number, por defecto 4000 ms).
+- Se ancla abajo, por encima de BottomNav, y no roba el foco.
+- Usa `role="status"` y `aria-live="polite"` para que el lector de pantalla lo anuncie.
+- Se puede cerrar con una acción opcional (Button).
+- Respeta `prefers-reduced-motion`.
+- No lleva tono de éxito, de logro ni de meta, porque Robur registra y no juzga. El texto sería, por ejemplo, «Sesión guardada».
+- Hace falta un token de fondo y de texto para esta superficie (por ejemplo `bg-inverse` con su texto), y un token de sombra si se eleva.
+
+Cuando exista, el componente de la sesión guardada sería un uso directo de `<Toast message="Sesión guardada" open={open} onClose={…} />`.

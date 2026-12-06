@@ -1,0 +1,10 @@
+Falta una pieza: el catálogo de Robur DS no tiene Toast, Snackbar ni ningún aviso temporal. Sheet es una hoja modal y no desaparece sola. Card es una superficie estática. Hacerlo a mano con un div, estilos propios y un temporizador rompería la regla de usar solo lo que hay.
+
+Propuesta: añadir un componente Toast.
+- Props: message (string), tone ("success" | "info"), duration (ms, por defecto 4000) y onDismiss.
+- Comportamiento: se ancla encima de BottomNav, se cierra solo tras duration y se puede cerrar antes.
+- Accesibilidad: role="status" y aria-live="polite", para que el lector de pantalla lo anuncie sin quitar el foco.
+- Texto de ejemplo: «Sesión guardada».
+- Tokens: hace falta una sombra y un fondo del catálogo. Habría que comprobar si bg-inverse con su texto cumple el contraste en ambos temas.
+
+Cuando exista Toast, el aviso de sesión guardada se escribe con una sola pieza.
