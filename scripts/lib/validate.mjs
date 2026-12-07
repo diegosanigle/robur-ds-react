@@ -21,6 +21,9 @@ const NEUTRAL = {
 const BUILT_IN = ['Fragment', 'StrictMode', 'Suspense', 'BrowserRouter', 'Routes', 'Route', 'Link', 'NavLink', 'Navigate', 'Outlet']
 const BLAME = /\b(objetivos?|metas?|fallaste|fallado|fracas\w+|no has (entrenado|cumplido|hecho)|deberías|te falta[n]?)\b|¡/i
 
+/** Qué usar en lugar de algo obsoleto y cuándo desaparece. */
+const obsolete = (d) => `${d.replacement ? ` Usa ${d.replacement} en su lugar.` : ''} Desaparece en la ${d.removeIn}.`
+
 export function validate(code, data, { level = 'screen' } = {}) {
   const issues = []
   const add = (rule, severity, message, index) =>
@@ -76,6 +79,7 @@ export function validate(code, data, { level = 'screen' } = {}) {
       if (!local.has(name) && !BUILT_IN.includes(name)) add('unknown-component', 'error', `<${name}> no existe en el sistema. Mira get_catalog; si falta, proponlo.`, m.index)
       continue
     }
+    if (piece.deprecated) add('deprecated-component', 'warning', `${name} está obsoleto.${obsolete(piece.deprecated)}`, m.index)
     for (const attr of attrs.matchAll(/\s([\w-]+)(?:=(?:"([^"]*)"|'([^']*)'|\{))?/g)) {
       const prop = piece.props.find((p) => p.name === attr[1])
       const value = attr[2] ?? attr[3]
@@ -84,6 +88,8 @@ export function validate(code, data, { level = 'screen' } = {}) {
       } else if (prop.type === 'enum' && value !== undefined && !prop.values.includes(value)) {
         add('invalid-value', 'error', `${name}: ${attr[1]}="${value}" no existe. Valores: ${prop.values.join(', ')}.`, m.index)
       }
+      if (prop?.deprecated) add('deprecated-prop', 'warning', `${name}: la prop "${attr[1]}" está obsoleta.${obsolete(prop.deprecated)}`, m.index)
+      if (prop && value !== undefined && prop.deprecatedValues?.[value]) add('deprecated-value', 'warning', `${name}: ${attr[1]}="${value}" está obsoleto.${obsolete(prop.deprecatedValues[value])}`, m.index)
     }
     for (const prop of piece.props.filter((p) => p.required && p.name !== 'children')) {
       if (!new RegExp(`\\s${prop.name}[=\\s/>]`).test(`${attrs} `) && !/\{\.\.\./.test(attrs)) add('missing-prop', 'error', `A ${name} le falta la prop obligatoria "${prop.name}".`, m.index)

@@ -54,7 +54,7 @@
     "mcp:remote": "node scripts/check-mcp-remote.mjs",
     "evals": "node evals/run.mjs",
     "metrics": "node scripts/metrics.mjs",
-    "test:scripts": "node --test 'scripts/lib/*.test.mjs'",
+    "test:scripts": "node --test 'scripts/lib/*.test.mjs' 'mcp/*.test.mjs'",
     "changeset": "changeset",
     "version-packages": "changeset version && node scripts/stamp-since.mjs && npm run check",
     "release": "npm run build:lib && node scripts/check-package.mjs && changeset publish",

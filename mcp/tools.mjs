@@ -10,12 +10,22 @@ const text = (value) => ({ content: [{ type: 'text', text: typeof value === 'str
 const pieces = { ...data.patterns, ...data.components }
 const names = Object.keys(pieces).join(', ')
 
+/** Una línea del catálogo; lo obsoleto lleva su sustituto. */
+export const catalogLine = (p) =>
+  `- ${p.name}: ${p.description}${p.deprecated ? (p.deprecated.replacement ? ` (obsoleto: usa ${p.deprecated.replacement})` : ' (obsoleto)') : ''}`
+
+/** El contrato de una pieza; si está obsoleta, el aviso va lo primero. */
+export const componentAnswer = (p) =>
+  p.deprecated
+    ? { aviso: `Obsoleto.${p.deprecated.replacement ? ` Usa ${p.deprecated.replacement} en su lugar.` : ''} Desaparece en la ${p.deprecated.removeIn}. ${p.deprecated.reason}`, ...p }
+    : p
+
 export function createServer() {
   const server = new McpServer(
     { name: 'robur-ds', version: '1.0.0' },
     {
       instructions:
-        'Design System de Robur. Para construir interfaz: 1) get_catalog para ver qué existe; 2) get_component de cada pieza que vayas a usar, y respeta su avoidWhen y sus rules; 3) get_tokens si necesitas una clase; 4) validate_code antes de dar el trabajo por terminado, y corrige hasta que no haya errores. Si algo no está en el catálogo, no existe: proponlo, no lo inventes.',
+        'Design System de Robur. Para construir interfaz: 1) get_catalog para ver qué existe; 2) get_component de cada pieza que vayas a usar, y respeta su avoidWhen y sus rules; 3) get_tokens si necesitas una clase; 4) validate_code antes de dar el trabajo por terminado, y corrige hasta que no haya errores. Si algo no está en el catálogo, no existe: proponlo, no lo inventes. No uses nada marcado como obsoleto: usa su sustituto.',
     },
   )
 
@@ -31,9 +41,9 @@ export function createServer() {
           '# Robur DS',
           'Si algo no está aquí, no existe: no lo inventes, proponlo.',
           '## Patrones (míralos primero)',
-          ...Object.values(data.patterns).map((p) => `- ${p.name}: ${p.description}`),
+          ...Object.values(data.patterns).map(catalogLine),
           '## Componentes',
-          ...Object.values(data.components).map((c) => `- ${c.name}: ${c.description}`),
+          ...Object.values(data.components).map(catalogLine),
           '## Reglas que valen siempre',
           ...data.rules.map((r) => `- ${r}`),
           '## Textos de la interfaz',
@@ -49,7 +59,7 @@ export function createServer() {
       description: 'El contrato completo de un componente o de un patrón: cuándo usarlo, cuándo no y qué usar en su lugar, props con sus valores, reglas, accesibilidad y un ejemplo. Llámala para cada pieza antes de usarla.',
       inputSchema: { name: z.string().describe('Nombre exacto de la pieza, como aparece en el catálogo: Button, FormLayout…') },
     },
-    async ({ name }) => (pieces[name] ? text(pieces[name]) : text(`"${name}" no existe en Robur DS. Piezas disponibles: ${names}. Si ninguna sirve, propón una nueva en lugar de inventarla.`)),
+    async ({ name }) => (pieces[name] ? text(componentAnswer(pieces[name])) : text(`"${name}" no existe en Robur DS. Piezas disponibles: ${names}. Si ninguna sirve, propón una nueva en lugar de inventarla.`)),
   )
 
   server.registerTool(
