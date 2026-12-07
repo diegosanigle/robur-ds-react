@@ -42,3 +42,4 @@ evals/outputs
 .vercel
 .env*
 dist-app
+site/novedades.md

@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { checkLifecycle, isNew, status } from './lifecycle.mjs'
+import { checkLifecycle, isNew, lifecycleEntries, lifecycleNote, status } from './lifecycle.mjs'
 
 const piece = (extra = {}, props = [{ name: 'variant', type: 'enum', values: ['primary', 'text'], since: '1.0.0' }]) => ({
   name: 'Button',
@@ -61,4 +61,25 @@ test('status da deprecated antes que new', () => {
   assert.equal(status(piece({ since: '1.3.0', deprecated: deprecation({ since: '1.3.0' }) }), '1.3.0'), 'deprecated')
   assert.equal(status(piece({ since: '1.3.0' }), '1.3.1'), 'new')
   assert.equal(status(piece(), '1.3.0'), null)
+})
+
+const withStories = (extra) => ({ ...piece(extra), stories: [{ id: 'componentes-button--primary' }] })
+
+test('lifecycleEntries marca lo nuevo y lo obsoleto por prefijo de story', () => {
+  assert.deepEqual(lifecycleEntries([withStories({ since: 'next' })], '1.3.0'), {
+    'componentes-button': { name: 'Button', status: 'new', replacement: null, removeIn: null },
+  })
+  assert.deepEqual(lifecycleEntries([withStories({ deprecated: deprecation() })], '1.3.0'), {
+    'componentes-button': { name: 'Button', status: 'deprecated', replacement: 'Chip', removeIn: '2.0.0' },
+  })
+  assert.deepEqual(lifecycleEntries([withStories()], '1.3.0'), {})
+})
+
+test('lifecycleNote da el aviso de la documentación', () => {
+  assert.equal(lifecycleNote(piece(), '1.3.0'), '')
+  assert.match(lifecycleNote(piece({ since: '1.3.0' }), '1.3.0'), /Nuevo en la 1\.3\.0/)
+  const note = lifecycleNote(piece({ deprecated: deprecation() }), '1.3.0')
+  assert.match(note, /Obsoleto/)
+  assert.match(note, /Chip/)
+  assert.match(note, /2\.0\.0/)
 })

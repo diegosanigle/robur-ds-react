@@ -63,3 +63,31 @@ export function status(piece, current) {
   if (piece.since && isNew(piece.since, current)) return 'new'
   return null
 }
+
+/** Qué piezas llevan «Nuevo» u «Obsoleto», por prefijo de id de story (componentes-button). */
+export function lifecycleEntries(pieces, current) {
+  const entries = {}
+  for (const piece of pieces) {
+    const state = status(piece, current)
+    const id = piece.stories?.[0]?.id
+    if (!state || !id) continue
+    entries[id.split('--')[0]] = {
+      name: piece.name,
+      status: state,
+      replacement: piece.deprecated?.replacement ?? null,
+      removeIn: piece.deprecated?.removeIn ?? null,
+    }
+  }
+  return entries
+}
+
+/** El aviso de la página de documentación de una pieza, o '' si no lleva ninguno. */
+export function lifecycleNote(piece, current) {
+  const state = status(piece, current)
+  if (state === 'deprecated') {
+    const d = piece.deprecated
+    return `::: danger Obsoleto\n${d.replacement ? `Usa \`${d.replacement}\` en su lugar. ` : ''}Desaparece en la ${d.removeIn}. ${d.reason}\n:::\n\n`
+  }
+  if (state === 'new') return `::: tip Nuevo en la ${piece.since === 'next' ? 'próxima versión' : piece.since}\n:::\n\n`
+  return ''
+}

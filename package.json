@@ -35,8 +35,8 @@
   },
   "scripts": {
     "dev": "vite",
-    "tokens": "node scripts/build-tokens.mjs",
-    "check": "npm run test:scripts && node scripts/build-tokens.mjs && node scripts/build-catalog.mjs && node scripts/build-mcp-data.mjs && node scripts/build-code-connect.mjs && node scripts/build-specs.mjs && node scripts/check-contrast.mjs && node scripts/check-contracts.mjs && node scripts/check-patterns.mjs && node scripts/check-figma.mjs && node scripts/check-code-connect.mjs && node scripts/check-specs.mjs && node scripts/check-usage.mjs && node scripts/check-mcp.mjs && node scripts/check-mcp-remote.mjs && node scripts/check-evals.mjs && node scripts/check-version.mjs",
+    "tokens": "node scripts/build-tokens.mjs && node scripts/build-lifecycle.mjs",
+    "check": "npm run test:scripts && node scripts/build-tokens.mjs && node scripts/build-catalog.mjs && node scripts/build-lifecycle.mjs && node scripts/build-mcp-data.mjs && node scripts/build-code-connect.mjs && node scripts/build-specs.mjs && node scripts/check-contrast.mjs && node scripts/check-contracts.mjs && node scripts/check-patterns.mjs && node scripts/check-figma.mjs && node scripts/check-code-connect.mjs && node scripts/check-specs.mjs && node scripts/check-usage.mjs && node scripts/check-mcp.mjs && node scripts/check-mcp-remote.mjs && node scripts/check-evals.mjs && node scripts/check-version.mjs",
     "build": "npm run tokens && tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",

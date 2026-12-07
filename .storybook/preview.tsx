@@ -1,5 +1,6 @@
 import type { Preview } from '@storybook/react-vite'
 import '../src/styles/index.css'
+import { LifecycleBanner } from './LifecycleBanner'
 
 const preview: Preview = {
   parameters: {
@@ -31,7 +32,12 @@ const preview: Preview = {
   decorators: [
     (Story, context) => {
       document.documentElement.dataset.theme = context.globals.theme
-      return <Story />
+      return (
+        <>
+          <LifecycleBanner storyId={context.id} />
+          <Story />
+        </>
+      )
     },
   ],
 }
