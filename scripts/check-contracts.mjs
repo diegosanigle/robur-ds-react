@@ -3,6 +3,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { parse } from 'react-docgen'
+import { checkLifecycle } from './lib/lifecycle.mjs'
 import { checkBehavior } from './lib/specs.mjs'
 import { colorClasses, primitives, root, themes, typography } from './lib/tokens.mjs'
 
@@ -10,6 +11,10 @@ const dir = join(root, 'src', 'components')
 const REQUIRED = ['name', 'description', 'useWhen', 'avoidWhen', 'props', 'states', 'tokens', 'composes', 'rules', 'accessibility']
 const TYPES = { boolean: 'boolean', string: 'string', number: 'number', ReactNode: 'node', signature: 'function', Array: 'array' }
 const errors = []
+const VERSION = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).version
+// Lo que dice el ciclo de vida no está en el código: no cuenta al comparar props.
+const LIFECYCLE = ['since', 'deprecated', 'deprecatedValues']
+const withoutLifecycle = (prop) => Object.fromEntries(Object.entries(prop).filter(([key]) => !LIFECYCLE.includes(key)))
 
 // Qué clases de Tailwind delatan el uso de cada token.
 const used = (pattern) => (code) => new RegExp(`(?<![\\w-])${pattern}(?![\\w-])`).test(code)
@@ -56,12 +61,13 @@ for (const name of readdirSync(dir).sort()) {
   if (contract.name !== name) fail(`el contrato se llama "${contract.name}"`)
   // Comportamiento: una frase por estado, y qué pasa al pulsar, con contenido límite y al fallar.
   for (const message of checkBehavior(contract)) fail(message)
+  for (const message of checkLifecycle(contract, 'component', VERSION)) errors.push(message)
 
   // Props: mismos nombres, tipos, valores, obligatoriedad y valores por defecto.
   const fromCode = propsFromCode(name, code)
   const inContract = Object.fromEntries((contract.props ?? []).map((p) => [p.name, p]))
   for (const { prop, description } of fromCode) {
-    const declared = inContract[prop.name]
+    const declared = inContract[prop.name] && withoutLifecycle(inContract[prop.name])
     if (!declared) fail(`la prop "${prop.name}" está en el código y no en el contrato`)
     else if (JSON.stringify(declared, Object.keys(declared).sort()) !== JSON.stringify(prop, Object.keys(prop).sort())) {
       fail(`la prop "${prop.name}" no coincide. Código: ${JSON.stringify(prop)} · Contrato: ${JSON.stringify(declared)}`)
