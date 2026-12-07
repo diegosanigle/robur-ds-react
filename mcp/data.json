@@ -1,5 +1,5 @@
 {
- "name": "robur-ds",
+ "name": "@robur-ds/react",
  "generated": "scripts/build-mcp-data.mjs",
  "components": {
   "BarChart": {
@@ -103,7 +103,7 @@
      }
     }
    },
-   "example": "import { BarChart } from 'robur-ds'\n\n<BarChart title=\"…\" data={…} />",
+   "example": "import { BarChart } from '@robur-ds/react'\n\n<BarChart title=\"…\" data={…} />",
    "docs": "https://diegosanigle.github.io/robur-ds-react/docs/componentes/BarChart",
    "storybook": "https://diegosanigle.github.io/robur-ds-react/?path=/story/componentes-barchart--default"
   },
@@ -201,7 +201,7 @@
      }
     }
    },
-   "example": "import { BottomNav } from 'robur-ds'\n\n<BottomNav items={…} value=\"…\" />",
+   "example": "import { BottomNav } from '@robur-ds/react'\n\n<BottomNav items={…} value=\"…\" />",
    "docs": "https://diegosanigle.github.io/robur-ds-react/docs/componentes/BottomNav",
    "storybook": "https://diegosanigle.github.io/robur-ds-react/?path=/story/componentes-bottomnav--default"
   },
@@ -324,7 +324,7 @@
      }
     ]
    },
-   "example": "import { Button } from 'robur-ds'\n\n<Button>…</Button>",
+   "example": "import { Button } from '@robur-ds/react'\n\n<Button>…</Button>",
    "docs": "https://diegosanigle.github.io/robur-ds-react/docs/componentes/Button",
    "storybook": "https://diegosanigle.github.io/robur-ds-react/?path=/story/componentes-button--primary"
   },
@@ -409,7 +409,7 @@
      "children": "SLOT"
     }
    },
-   "example": "import { Card } from 'robur-ds'\n\n<Card>…</Card>",
+   "example": "import { Card } from '@robur-ds/react'\n\n<Card>…</Card>",
    "docs": "https://diegosanigle.github.io/robur-ds-react/docs/componentes/Card",
    "storybook": "https://diegosanigle.github.io/robur-ds-react/?path=/story/componentes-card--surface"
   },
@@ -501,7 +501,7 @@
      }
     ]
    },
-   "example": "import { Checkbox } from 'robur-ds'\n\n<Checkbox label=\"…\" />",
+   "example": "import { Checkbox } from '@robur-ds/react'\n\n<Checkbox label=\"…\" />",
    "docs": "https://diegosanigle.github.io/robur-ds-react/docs/componentes/Checkbox",
    "storybook": "https://diegosanigle.github.io/robur-ds-react/?path=/story/componentes-checkbox--default"
   },
@@ -605,7 +605,7 @@
      }
     ]
    },
-   "example": "import { Chip } from 'robur-ds'\n\n<Chip>…</Chip>",
+   "example": "import { Chip } from '@robur-ds/react'\n\n<Chip>…</Chip>",
    "docs": "https://diegosanigle.github.io/robur-ds-react/docs/componentes/Chip",
    "storybook": "https://diegosanigle.github.io/robur-ds-react/?path=/story/componentes-chip--default"
   },
@@ -709,7 +709,7 @@
      "children": "SLOT"
     }
    },
-   "example": "import { ExerciseRow } from 'robur-ds'\n\n<ExerciseRow name=\"…\" completed={…} onCompletedChange={…}>…</ExerciseRow>",
+   "example": "import { ExerciseRow } from '@robur-ds/react'\n\n<ExerciseRow name=\"…\" completed={…} onCompletedChange={…}>…</ExerciseRow>",
    "docs": "https://diegosanigle.github.io/robur-ds-react/docs/componentes/ExerciseRow",
    "storybook": "https://diegosanigle.github.io/robur-ds-react/?path=/story/componentes-exerciserow--default"
   },
@@ -826,7 +826,7 @@
      }
     }
    },
-   "example": "import { HeatmapCell } from 'robur-ds'\n\n<HeatmapCell week={…} sessions={…} />",
+   "example": "import { HeatmapCell } from '@robur-ds/react'\n\n<HeatmapCell week={…} sessions={…} />",
    "docs": "https://diegosanigle.github.io/robur-ds-react/docs/componentes/HeatmapCell",
    "storybook": "https://diegosanigle.github.io/robur-ds-react/?path=/story/componentes-heatmapcell--default"
   },
@@ -918,7 +918,7 @@
      }
     }
    },
-   "example": "import { HeatmapYear } from 'robur-ds'\n\n<HeatmapYear year={…} weeks={…} />",
+   "example": "import { HeatmapYear } from '@robur-ds/react'\n\n<HeatmapYear year={…} weeks={…} />",
    "docs": "https://diegosanigle.github.io/robur-ds-react/docs/componentes/HeatmapYear",
    "storybook": "https://diegosanigle.github.io/robur-ds-react/?path=/story/componentes-heatmapyear--default"
   },
@@ -1007,7 +1007,7 @@
      }
     }
    },
-   "example": "import { Icon } from 'robur-ds'\n\n<Icon name={…} />",
+   "example": "import { Icon } from '@robur-ds/react'\n\n<Icon name={…} />",
    "docs": "https://diegosanigle.github.io/robur-ds-react/docs/componentes/Icon",
    "storybook": "https://diegosanigle.github.io/robur-ds-react/?path=/story/componentes-icon--default"
   },
@@ -1124,7 +1124,7 @@
      }
     ]
    },
-   "example": "import { Input } from 'robur-ds'\n\n<Input label=\"…\" />",
+   "example": "import { Input } from '@robur-ds/react'\n\n<Input label=\"…\" />",
    "docs": "https://diegosanigle.github.io/robur-ds-react/docs/componentes/Input",
    "storybook": "https://diegosanigle.github.io/robur-ds-react/?path=/story/componentes-input--default"
   },
@@ -1227,7 +1227,7 @@
      }
     }
    },
-   "example": "import { LineChart } from 'robur-ds'\n\n<LineChart title=\"…\" data={…} />",
+   "example": "import { LineChart } from '@robur-ds/react'\n\n<LineChart title=\"…\" data={…} />",
    "docs": "https://diegosanigle.github.io/robur-ds-react/docs/componentes/LineChart",
    "storybook": "https://diegosanigle.github.io/robur-ds-react/?path=/story/componentes-linechart--default"
   },
@@ -1333,7 +1333,7 @@
      "children": "SLOT"
     }
    },
-   "example": "import { ListRow } from 'robur-ds'\n\n<ListRow title=\"…\">…</ListRow>",
+   "example": "import { ListRow } from '@robur-ds/react'\n\n<ListRow title=\"…\">…</ListRow>",
    "docs": "https://diegosanigle.github.io/robur-ds-react/docs/componentes/ListRow",
    "storybook": "https://diegosanigle.github.io/robur-ds-react/?path=/story/componentes-listrow--default"
   },
@@ -1465,7 +1465,7 @@
      }
     ]
    },
-   "example": "import { Select } from 'robur-ds'\n\n<Select label=\"…\" options={…} />",
+   "example": "import { Select } from '@robur-ds/react'\n\n<Select label=\"…\" options={…} />",
    "docs": "https://diegosanigle.github.io/robur-ds-react/docs/componentes/Select",
    "storybook": "https://diegosanigle.github.io/robur-ds-react/?path=/story/componentes-select--default"
   },
@@ -1566,7 +1566,7 @@
      "children": "SLOT"
     }
    },
-   "example": "import { Sheet } from 'robur-ds'\n\n<Sheet open={…} onClose={…} title=\"…\">…</Sheet>",
+   "example": "import { Sheet } from '@robur-ds/react'\n\n<Sheet open={…} onClose={…} title=\"…\">…</Sheet>",
    "docs": "https://diegosanigle.github.io/robur-ds-react/docs/componentes/Sheet",
    "storybook": "https://diegosanigle.github.io/robur-ds-react/?path=/story/componentes-sheet--open"
   },
@@ -1668,7 +1668,7 @@
     ]
    },
    "figma": {},
-   "example": "import { StatCard } from 'robur-ds'\n\n<StatCard label=\"…\" value=\"…\" />",
+   "example": "import { StatCard } from '@robur-ds/react'\n\n<StatCard label=\"…\" value=\"…\" />",
    "docs": "https://diegosanigle.github.io/robur-ds-react/docs/componentes/StatCard",
    "storybook": "https://diegosanigle.github.io/robur-ds-react/?path=/story/componentes-statcard--surface"
   },
@@ -1782,7 +1782,7 @@
      }
     }
    },
-   "example": "import { Tabs } from 'robur-ds'\n\n<Tabs label=\"…\" tabs={…} value=\"…\" onChange={…}>…</Tabs>",
+   "example": "import { Tabs } from '@robur-ds/react'\n\n<Tabs label=\"…\" tabs={…} value=\"…\" onChange={…}>…</Tabs>",
    "docs": "https://diegosanigle.github.io/robur-ds-react/docs/componentes/Tabs",
    "storybook": "https://diegosanigle.github.io/robur-ds-react/?path=/story/componentes-tabs--default"
   },
@@ -1852,7 +1852,7 @@
      }
     }
    },
-   "example": "import { WeekStrip } from 'robur-ds'\n\n<WeekStrip days={…} />",
+   "example": "import { WeekStrip } from '@robur-ds/react'\n\n<WeekStrip days={…} />",
    "docs": "https://diegosanigle.github.io/robur-ds-react/docs/componentes/WeekStrip",
    "storybook": "https://diegosanigle.github.io/robur-ds-react/?path=/story/componentes-weekstrip--default"
   }
@@ -1937,7 +1937,7 @@
     "Es una Sheet: diálogo modal con nombre, que se cierra con Escape y devuelve el foco.",
     "Cerrar la hoja de cualquier forma equivale a cancelar."
    ],
-   "example": "import { ConfirmSheet } from 'robur-ds'\n\n<ConfirmSheet open={…} title=\"…\" description=\"…\" confirmLabel=\"…\" onConfirm={…} onCancel={…} />",
+   "example": "import { ConfirmSheet } from '@robur-ds/react'\n\n<ConfirmSheet open={…} title=\"…\" description=\"…\" confirmLabel=\"…\" onConfirm={…} onCancel={…} />",
    "docs": "https://diegosanigle.github.io/robur-ds-react/docs/patrones/ConfirmSheet",
    "storybook": "https://diegosanigle.github.io/robur-ds-react/?path=/story/patrones-confirmsheet--default"
   },
@@ -1995,7 +1995,7 @@
     "El título es un encabezado: se puede llegar a él navegando por encabezados.",
     "La acción es un Button con texto visible."
    ],
-   "example": "import { EmptyState } from 'robur-ds'\n\n<EmptyState title=\"…\" description=\"…\" />",
+   "example": "import { EmptyState } from '@robur-ds/react'\n\n<EmptyState title=\"…\" description=\"…\" />",
    "docs": "https://diegosanigle.github.io/robur-ds-react/docs/patrones/EmptyState",
    "storybook": "https://diegosanigle.github.io/robur-ds-react/?path=/story/patrones-emptystate--default"
   },
@@ -2076,7 +2076,7 @@
     "El título es un encabezado.",
     "El orden del foco es el orden visual: campos, acción principal, cancelar."
    ],
-   "example": "import { FormLayout } from 'robur-ds'\n\n<FormLayout title=\"…\" submitLabel=\"…\" onSubmit={…}>…</FormLayout>",
+   "example": "import { FormLayout } from '@robur-ds/react'\n\n<FormLayout title=\"…\" submitLabel=\"…\" onSubmit={…}>…</FormLayout>",
    "docs": "https://diegosanigle.github.io/robur-ds-react/docs/patrones/FormLayout",
    "storybook": "https://diegosanigle.github.io/robur-ds-react/?path=/story/patrones-formlayout--default"
   },
@@ -2131,7 +2131,7 @@
     "La carga es un role=\"status\": se anuncia sin mover el foco.",
     "El error es un role=\"alert\": se anuncia en cuanto aparece."
    ],
-   "example": "import { ScreenState } from 'robur-ds'\n\n<ScreenState state={…} />",
+   "example": "import { ScreenState } from '@robur-ds/react'\n\n<ScreenState state={…} />",
    "docs": "https://diegosanigle.github.io/robur-ds-react/docs/patrones/ScreenState",
    "storybook": "https://diegosanigle.github.io/robur-ds-react/?path=/story/patrones-screenstate--loading"
   },
@@ -2214,7 +2214,7 @@
     "Los ejercicios son una lista: un lector de pantalla dice cuántos hay.",
     "Todo el flujo se puede hacer con el teclado."
    ],
-   "example": "import { SessionLog } from 'robur-ds'\n\n<SessionLog dayTypes={…} dayType=\"…\" onDayTypeChange={…} exercises={…} onExerciseChange={…} onSave={…} />",
+   "example": "import { SessionLog } from '@robur-ds/react'\n\n<SessionLog dayTypes={…} dayType=\"…\" onDayTypeChange={…} exercises={…} onExerciseChange={…} onSave={…} />",
    "docs": "https://diegosanigle.github.io/robur-ds-react/docs/patrones/SessionLog",
    "storybook": "https://diegosanigle.github.io/robur-ds-react/?path=/story/patrones-sessionlog--default"
   }

@@ -12,7 +12,7 @@ export default {
   example: figma.code`<Sheet${' open={open}' + ' onClose={onClose}' + ' title="' + title + '"'}>
   ${children}
 </Sheet>`,
-  imports: ['import { Sheet } from "robur-ds"'],
+  imports: ['import { Sheet } from "@robur-ds/react"'],
   id: 'Sheet',
   metadata: { nestable: true },
 }

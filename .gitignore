@@ -41,3 +41,4 @@ evals/outputs
 # Vercel: solo sirve el MCP por URL (api/mcp.mjs)
 .vercel
 .env*
+dist-app

@@ -6,7 +6,7 @@ import figma from 'figma'
 
 export default {
   example: figma.code`<HeatmapYear${' year={year}' + ' weeks={weeks}'} />`,
-  imports: ['import { HeatmapYear } from "robur-ds"'],
+  imports: ['import { HeatmapYear } from "@robur-ds/react"'],
   id: 'HeatmapYear',
   metadata: { nestable: true },
 }

@@ -11,18 +11,31 @@ Storybook: https://diegosanigle.github.io/robur-ds-react/
 Documentación: https://diegosanigle.github.io/robur-ds-react/docs/
 Figma: https://www.figma.com/design/lTMwgNScwy7MEq8CaafRGC
 
-Estado: tokens en dos temas, 11 componentes y 3 patrones con contrato, reglas y skills
+Estado: tokens en dos temas, 18 componentes y 5 patrones con contrato, reglas y skills
 para agentes, documentación generada, y comprobaciones de
-contraste, contratos, paridad con Figma y accesibilidad en `npm test`.
+contraste, contratos, paridad con Figma, accesibilidad y versión en `npm test`.
 
 ## Usar el sistema desde otro proyecto
 
-Añade el MCP a la configuración de tu agente (en Claude Code, un fichero `.mcp.json` en la raíz del proyecto):
+Se publica en npm como `@robur-ds/react`, con versiones: lo que cambia en cada una está en
+[`CHANGELOG.md`](CHANGELOG.md).
+
+```bash
+npm install @robur-ds/react
+```
+
+```css
+@import "@robur-ds/react/tokens.css";
+@source "../node_modules/@robur-ds/react/dist";
+```
+
+El paquete trae su MCP. Añádelo a la configuración de tu agente (en Claude Code, un fichero
+`.mcp.json` en la raíz del proyecto): así lee los contratos de la versión que tienes instalada.
 
 ```json
 {
   "mcpServers": {
-    "robur-ds": { "command": "npx", "args": ["-y", "github:diegosanigle/robur-ds-react"] }
+    "robur-ds": { "command": "npx", "args": ["robur-ds-mcp"] }
   }
 }
 ```

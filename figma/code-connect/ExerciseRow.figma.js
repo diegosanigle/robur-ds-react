@@ -15,7 +15,7 @@ export default {
   example: figma.code`<ExerciseRow${' name="' + name + '"' + (target ? ' target="' + target + '"' : '') + ' completed={' + completed + '}' + ' onCompletedChange={onCompletedChange}'}>
   ${children}
 </ExerciseRow>`,
-  imports: ['import { ExerciseRow } from "robur-ds"'],
+  imports: ['import { ExerciseRow } from "@robur-ds/react"'],
   id: 'ExerciseRow',
   metadata: { nestable: true },
 }

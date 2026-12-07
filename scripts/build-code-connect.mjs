@@ -8,7 +8,7 @@ import { root } from './lib/tokens.mjs'
 
 const library = JSON.parse(readFileSync(join(root, 'figma', 'library.json'), 'utf8'))
 const out = join(root, 'figma', 'code-connect')
-const PACKAGE = 'robur-ds'
+const PACKAGE = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).name
 
 /** Un objeto de JS con un valor de código por cada valor de Figma: { primary: 'primary' }. */
 const map = (values, cast = (v) => `'${v}'`) => `{ ${values.map((v) => `'${v}': ${cast(v)}`).join(', ')} }`

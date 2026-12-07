@@ -12,6 +12,8 @@ const dirname = import.meta.dirname;
 // More info at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  // La app de demostración compila aparte: dist/ es del paquete (vite.lib.config.ts).
+  build: { outDir: 'dist-app' },
   test: {
     projects: [{
       extends: true,

@@ -6,7 +6,7 @@ import figma from 'figma'
 
 export default {
   example: figma.code`<Tabs${' label={label}' + ' tabs={tabs}' + ' value={value}' + ' onChange={onChange}'} />`,
-  imports: ['import { Tabs } from "robur-ds"'],
+  imports: ['import { Tabs } from "@robur-ds/react"'],
   id: 'Tabs',
   metadata: { nestable: true },
 }
