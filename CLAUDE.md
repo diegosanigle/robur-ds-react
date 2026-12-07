@@ -23,6 +23,7 @@ cero es un dato, no un error.
 - `npm run docs` — genera la web de documentación
 - `npm run evals` — examina a un agente con y sin el MCP (necesita la CLI `claude` con sesión)
 - `npm run metrics` — mide el sistema y actualiza `metrics/`
+- `npm run build:lib` — compila el paquete `@robur-ds/react` en `dist/`; `node scripts/check-package.mjs` lo instala en un proyecto vacío y prueba su MCP
 
 ## Reglas que valen siempre
 
@@ -32,11 +33,12 @@ cero es un dato, no un error.
 - **El código manda.** Un cambio empieza en `tokens/` o en un contrato, y de ahí va a Figma. Nunca al revés. Lo que diseño cambia en una spec de Figma es una propuesta: entra con `/revisar-specs` y la aprobación de una persona.
 - **Lo generado no se edita:** `src/styles/tokens.css`, `src/data/lifecycle.json`, `docs/catalogo.md`, `mcp/data.json`, `figma/library.json`, `figma/code-connect/`, `figma/specs/`, `figma/specs.json`, `metrics/` y `site/`.
 - **Terminado es en verde.** Un cambio no está hecho hasta que pasan `npm test` y `npm run build`.
+- **Versiones.** Cada PR que cambia lo que usan los productos lleva su nota en `.changeset/` (`/nota-de-cambio`). Antes de quitar algo, se marca obsoleto (`deprecated` en el contrato) en una versión anterior.
 - Texto de la interfaz en español. Código y nombres de props en inglés.
 
 Las reglas de cada zona del repo están en `.claude/rules/` y se cargan solas al tocar
 esos ficheros. Los procedimientos largos son skills: `/nuevo-componente`,
-`/nueva-pantalla`, `/sincronizar-figma` y `/revisar-specs`.
+`/nueva-pantalla`, `/sincronizar-figma`, `/revisar-specs` y `/nota-de-cambio`.
 
 ## Contexto
 

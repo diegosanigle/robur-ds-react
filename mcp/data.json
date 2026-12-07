@@ -3046,6 +3046,7 @@
   "**El código manda.** Un cambio empieza en `tokens/` o en un contrato, y de ahí va a Figma. Nunca al revés. Lo que diseño cambia en una spec de Figma es una propuesta: entra con `/revisar-specs` y la aprobación de una persona.",
   "**Lo generado no se edita:** `src/styles/tokens.css`, `src/data/lifecycle.json`, `docs/catalogo.md`, `mcp/data.json`, `figma/library.json`, `figma/code-connect/`, `figma/specs/`, `figma/specs.json`, `metrics/` y `site/`.",
   "**Terminado es en verde.** Un cambio no está hecho hasta que pasan `npm test` y `npm run build`.",
+  "**Versiones.** Cada PR que cambia lo que usan los productos lleva su nota en `.changeset/` (`/nota-de-cambio`). Antes de quitar algo, se marca obsoleto (`deprecated` en el contrato) en una versión anterior.",
   "Texto de la interfaz en español. Código y nombres de props en inglés."
  ],
  "writing": [

@@ -1,6 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { catalogLine, componentAnswer } from './tools.mjs'
+import { readFileSync } from 'node:fs'
+import { catalogLine, componentAnswer, VERSION } from './tools.mjs'
 
 const deprecated = { since: '1.1.0', replacement: 'Chip', removeIn: '2.0.0', reason: 'Se solapa con Chip.' }
 
@@ -16,4 +17,9 @@ test('get_component empieza por el aviso cuando la pieza es obsoleta', () => {
   assert.match(answer.aviso, /Chip/)
   assert.match(answer.aviso, /2\.0\.0/)
   assert.equal(Object.keys(componentAnswer({ name: 'Chip', description: 'Opción.' }))[0], 'name')
+})
+
+
+test('el MCP dice la versión del paquete', () => {
+  assert.equal(VERSION, JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version)
 })

@@ -6,6 +6,8 @@ import { z } from 'zod'
 import { format, validate } from '../scripts/lib/validate.mjs'
 
 const data = JSON.parse(readFileSync(new URL('./data.json', import.meta.url), 'utf8'))
+/** La versión del paquete: el MCP dice de qué versión son los contratos que sirve. */
+export const VERSION = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version
 const text = (value) => ({ content: [{ type: 'text', text: typeof value === 'string' ? value : JSON.stringify(value, null, 2) }] })
 const pieces = { ...data.patterns, ...data.components }
 const names = Object.keys(pieces).join(', ')
@@ -22,7 +24,7 @@ export const componentAnswer = (p) =>
 
 export function createServer() {
   const server = new McpServer(
-    { name: 'robur-ds', version: '1.0.0' },
+    { name: 'robur-ds', version: VERSION },
     {
       instructions:
         'Design System de Robur. Para construir interfaz: 1) get_catalog para ver qué existe; 2) get_component de cada pieza que vayas a usar, y respeta su avoidWhen y sus rules; 3) get_tokens si necesitas una clase; 4) validate_code antes de dar el trabajo por terminado, y corrige hasta que no haya errores. Si algo no está en el catálogo, no existe: proponlo, no lo inventes. No uses nada marcado como obsoleto: usa su sustituto.',
