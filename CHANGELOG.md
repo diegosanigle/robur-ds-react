@@ -1,5 +1,11 @@
 # @robur-ds/react
 
+## 1.0.1
+
+### Patch Changes
+
+- [`22121ca`](https://github.com/diegosanigle/robur-ds-react/commit/22121ca8efebc6f2061938a75b6c031540b11398) Thanks [@diegosanigle](https://github.com/diegosanigle)! - El validador (y `validate_code` del MCP) propone el token más cercano a un color o una medida escritos a mano. Si no hay ninguno parecido, pide proponer uno nuevo; nunca lo da por bueno. `get_tokens` no cambia; `mcp/data.json` añade el valor de cada token por tema y los pasos de la escala.
+
 ## 1.0.0
 
 Primera versión publicada: 18 componentes, 5 patrones, los tokens en `tokens.css` y el MCP
