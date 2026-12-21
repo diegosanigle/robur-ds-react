@@ -29,6 +29,7 @@ export const ConContenido: Story = { args: { children: <p className="text-body">
 
 /** Comprueba el uso con teclado: la flecha derecha pasa a la pestaña siguiente y le da el foco. */
 export const Interaccion: Story = {
+  parameters: { states: ['selected'] },
   render: function Render(args) {
     const [value, setValue] = useState('semana')
     return (
@@ -39,7 +40,7 @@ export const Interaccion: Story = {
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    await userEvent.click(canvas.getByRole('tab', { name: 'Semana' }))
+    await userEvent.tab()
     await userEvent.keyboard('{ArrowRight}')
     const mes = canvas.getByRole('tab', { name: 'Mes' })
     await expect(mes).toHaveAttribute('aria-selected', 'true')

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { expect, within } from 'storybook/test'
+import { expect, fn, userEvent, within } from 'storybook/test'
 import { HeatmapCell } from './HeatmapCell'
 
 const meta = {
@@ -41,5 +41,17 @@ export const Niveles: Story = {
     await expect(canvas.getByRole('button', { name: 'Semana 11, 1 sesión' })).toBeVisible()
     await expect(canvas.getByRole('button', { name: 'Semana 15, descanso' })).toBeVisible()
     await expect(canvas.getByRole('button', { name: 'Semana 16, 2 sesiones, semana actual' })).toBeVisible()
+  },
+}
+
+/** Sin ratón: llega con Tab y Enter avisa a la pantalla. */
+export const Teclado: Story = {
+  args: { onClick: fn() },
+  play: async ({ canvasElement, args }) => {
+    const cell = within(canvasElement).getByRole('button', { name: 'Semana 14, 3 sesiones' })
+    await userEvent.tab()
+    await expect(cell).toHaveFocus()
+    await userEvent.keyboard('{Enter}')
+    await expect(args.onClick).toHaveBeenCalledOnce()
   },
 }

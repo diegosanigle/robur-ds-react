@@ -21,6 +21,7 @@ export const Large: Story = { args: { size: 'lg' } }
 
 /** El juego completo, en su tamaño mayor. */
 export const Juego: Story = {
+  parameters: { allValues: ['name'] },
   render: () => (
     <ul className="grid grid-cols-4 gap-6 text-primary">
       {(Object.keys(ICONS) as (keyof typeof ICONS)[]).map((name) => (

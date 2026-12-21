@@ -28,7 +28,9 @@ Trabaja en dos fases y **para entre una y otra**.
 
 1. `<Nombre>.tsx`: props con un comentario de una línea cada una; solo clases de tokens.
 2. `<Nombre>.stories.tsx`: título `Componentes/<Nombre>`, `tags: ['autodocs']`, una story por
-   variante y por estado, y una story `Interaccion` si el componente es interactivo.
+   variante y por estado, y una story `Interaccion` si el componente es interactivo. Si tiene
+   foco, una story `Teclado` que lo use solo con `userEvent.tab()` y `userEvent.keyboard()`.
+   `check-stories` comprueba las tres cosas.
 3. `index.ts` y la exportación en `src/index.ts`.
 4. Añade el componente a `src/foundations/Overview.stories.tsx`, para que se pruebe en los dos temas.
 5. Ejecuta `npm test` y `npm run build`. Si algo falla, explica la causa antes de arreglarlo.

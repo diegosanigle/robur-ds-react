@@ -2228,7 +2228,11 @@
    ],
    "description": "Texto principal.",
    "light": "neutral.950",
-   "dark": "neutral.50"
+   "dark": "neutral.50",
+   "hex": {
+    "light": "#15110E",
+    "dark": "#FAF7F5"
+   }
   },
   {
    "token": "color.text.secondary",
@@ -2238,7 +2242,11 @@
    ],
    "description": "Texto secundario con énfasis.",
    "light": "neutral.800",
-   "dark": "neutral.200"
+   "dark": "neutral.200",
+   "hex": {
+    "light": "#3A322D",
+    "dark": "#E8E1DC"
+   }
   },
   {
    "token": "color.text.tertiary",
@@ -2248,7 +2256,11 @@
    ],
    "description": "Ayudas, metadatos y elementos inactivos.",
    "light": "neutral.600",
-   "dark": "neutral.400"
+   "dark": "neutral.400",
+   "hex": {
+    "light": "#6B5F59",
+    "dark": "#A39A94"
+   }
   },
   {
    "token": "color.text.action",
@@ -2258,7 +2270,11 @@
    ],
    "description": "Texto de acento sobre fondo claro o sobre action-soft.",
    "light": "orange.700",
-   "dark": "orange.300"
+   "dark": "orange.300",
+   "hex": {
+    "light": "#C43004",
+    "dark": "#F49275"
+   }
   },
   {
    "token": "color.text.on-action",
@@ -2268,7 +2284,11 @@
    ],
    "description": "Texto sobre bg-action.",
    "light": "neutral.0",
-   "dark": "neutral.0"
+   "dark": "neutral.0",
+   "hex": {
+    "light": "#FFFFFF",
+    "dark": "#FFFFFF"
+   }
   },
   {
    "token": "color.text.on-selected",
@@ -2278,7 +2298,11 @@
    ],
    "description": "Texto sobre bg-selected.",
    "light": "neutral.0",
-   "dark": "neutral.950"
+   "dark": "neutral.950",
+   "hex": {
+    "light": "#FFFFFF",
+    "dark": "#15110E"
+   }
   },
   {
    "token": "color.text.on-inverse",
@@ -2288,7 +2312,11 @@
    ],
    "description": "Texto sobre bg-inverse.",
    "light": "neutral.0",
-   "dark": "neutral.0"
+   "dark": "neutral.0",
+   "hex": {
+    "light": "#FFFFFF",
+    "dark": "#FFFFFF"
+   }
   },
   {
    "token": "color.text.on-inverse-muted",
@@ -2298,7 +2326,11 @@
    ],
    "description": "Texto secundario sobre bg-inverse.",
    "light": "neutral.400",
-   "dark": "neutral.400"
+   "dark": "neutral.400",
+   "hex": {
+    "light": "#A39A94",
+    "dark": "#A39A94"
+   }
   },
   {
    "token": "color.text.danger",
@@ -2308,7 +2340,11 @@
    ],
    "description": "Errores y acciones destructivas.",
    "light": "red.700",
-   "dark": "red.300"
+   "dark": "red.300",
+   "hex": {
+    "light": "#B3261E",
+    "dark": "#F2A29C"
+   }
   },
   {
    "token": "color.text.success",
@@ -2318,7 +2354,11 @@
    ],
    "description": "Confirmaciones.",
    "light": "green.700",
-   "dark": "green.300"
+   "dark": "green.300",
+   "hex": {
+    "light": "#3D6B21",
+    "dark": "#A9D48E"
+   }
   },
   {
    "token": "color.text.info",
@@ -2328,7 +2368,11 @@
    ],
    "description": "Avisos neutros.",
    "light": "neutral.800",
-   "dark": "neutral.200"
+   "dark": "neutral.200",
+   "hex": {
+    "light": "#3A322D",
+    "dark": "#E8E1DC"
+   }
   },
   {
    "token": "color.bg.page",
@@ -2338,7 +2382,11 @@
    ],
    "description": "Fondo de la app.",
    "light": "neutral.50",
-   "dark": "neutral.950"
+   "dark": "neutral.950",
+   "hex": {
+    "light": "#FAF7F5",
+    "dark": "#15110E"
+   }
   },
   {
    "token": "color.bg.surface",
@@ -2348,7 +2396,11 @@
    ],
    "description": "Tarjetas, hojas y campos.",
    "light": "neutral.0",
-   "dark": "neutral.900"
+   "dark": "neutral.900",
+   "hex": {
+    "light": "#FFFFFF",
+    "dark": "#1F1A17"
+   }
   },
   {
    "token": "color.bg.inverse",
@@ -2358,7 +2410,11 @@
    ],
    "description": "Tarjeta destacada oscura. Máximo una por pantalla.",
    "light": "neutral.950",
-   "dark": "neutral.850"
+   "dark": "neutral.850",
+   "hex": {
+    "light": "#15110E",
+    "dark": "#2E2723"
+   }
   },
   {
    "token": "color.bg.action",
@@ -2368,7 +2424,11 @@
    ],
    "description": "Fondo de la acción principal y de los controles marcados.",
    "light": "orange.700",
-   "dark": "orange.700"
+   "dark": "orange.700",
+   "hex": {
+    "light": "#C43004",
+    "dark": "#C43004"
+   }
   },
   {
    "token": "color.bg.action-soft",
@@ -2378,7 +2438,11 @@
    ],
    "description": "Superficie teñida: fila completada, chip de acento.",
    "light": "orange.50",
-   "dark": "orange.900"
+   "dark": "orange.900",
+   "hex": {
+    "light": "#FFEDE7",
+    "dark": "#622C1A"
+   }
   },
   {
    "token": "color.bg.selected",
@@ -2388,7 +2452,11 @@
    ],
    "description": "Opción seleccionada en chips y pestañas.",
    "light": "neutral.950",
-   "dark": "neutral.50"
+   "dark": "neutral.50",
+   "hex": {
+    "light": "#15110E",
+    "dark": "#FAF7F5"
+   }
   },
   {
    "token": "color.bg.danger-soft",
@@ -2398,7 +2466,11 @@
    ],
    "description": "Fondo de un aviso de error.",
    "light": "red.50",
-   "dark": "red.900"
+   "dark": "red.900",
+   "hex": {
+    "light": "#FDECEC",
+    "dark": "#4A1512"
+   }
   },
   {
    "token": "color.bg.success-soft",
@@ -2408,7 +2480,11 @@
    ],
    "description": "Fondo de un aviso de éxito.",
    "light": "green.50",
-   "dark": "green.900"
+   "dark": "green.900",
+   "hex": {
+    "light": "#EDF7E8",
+    "dark": "#1F3311"
+   }
   },
   {
    "token": "color.bg.info-soft",
@@ -2418,7 +2494,11 @@
    ],
    "description": "Fondo de un aviso neutro.",
    "light": "gray.100",
-   "dark": "neutral.850"
+   "dark": "neutral.850",
+   "hex": {
+    "light": "#F0F0EF",
+    "dark": "#2E2723"
+   }
   },
   {
    "token": "color.bg.overlay",
@@ -2428,7 +2508,11 @@
    ],
    "description": "Velo detrás de una hoja modal.",
    "light": "scrim",
-   "dark": "scrim"
+   "dark": "scrim",
+   "hex": {
+    "light": "#15110E80",
+    "dark": "#15110E80"
+   }
   },
   {
    "token": "color.border.default",
@@ -2438,7 +2522,11 @@
    ],
    "description": "Separadores y bordes decorativos.",
    "light": "neutral.200",
-   "dark": "neutral.850"
+   "dark": "neutral.850",
+   "hex": {
+    "light": "#E8E1DC",
+    "dark": "#2E2723"
+   }
   },
   {
    "token": "color.border.control",
@@ -2448,7 +2536,11 @@
    ],
    "description": "Borde de campos y casillas: debe verse (3:1).",
    "light": "neutral.500",
-   "dark": "neutral.500"
+   "dark": "neutral.500",
+   "hex": {
+    "light": "#8C817A",
+    "dark": "#8C817A"
+   }
   },
   {
    "token": "color.border.strong",
@@ -2458,7 +2550,11 @@
    ],
    "description": "Borde del botón secundario.",
    "light": "neutral.950",
-   "dark": "neutral.50"
+   "dark": "neutral.50",
+   "hex": {
+    "light": "#15110E",
+    "dark": "#FAF7F5"
+   }
   },
   {
    "token": "color.border.action",
@@ -2468,7 +2564,11 @@
    ],
    "description": "Borde de un campo con foco.",
    "light": "orange.500",
-   "dark": "orange.500"
+   "dark": "orange.500",
+   "hex": {
+    "light": "#FF3B00",
+    "dark": "#FF3B00"
+   }
   },
   {
    "token": "color.border.danger",
@@ -2478,7 +2578,11 @@
    ],
    "description": "Borde de un campo con error o de un botón destructivo.",
    "light": "red.700",
-   "dark": "red.300"
+   "dark": "red.300",
+   "hex": {
+    "light": "#B3261E",
+    "dark": "#F2A29C"
+   }
   },
   {
    "token": "color.border.inverse",
@@ -2488,7 +2592,11 @@
    ],
    "description": "Bordes y rellenos apagados sobre bg-inverse.",
    "light": "neutral.850",
-   "dark": "neutral.800"
+   "dark": "neutral.800",
+   "hex": {
+    "light": "#2E2723",
+    "dark": "#3A322D"
+   }
   },
   {
    "token": "color.focus.ring",
@@ -2504,7 +2612,11 @@
    ],
    "description": "Anillo de foco del teclado.",
    "light": "orange.500",
-   "dark": "orange.500"
+   "dark": "orange.500",
+   "hex": {
+    "light": "#FF3B00",
+    "dark": "#FF3B00"
+   }
   },
   {
    "token": "color.heat.0",
@@ -2520,7 +2632,11 @@
    ],
    "description": "Semana sin sesiones.",
    "light": "gray.200",
-   "dark": "neutral.850"
+   "dark": "neutral.850",
+   "hex": {
+    "light": "#EAEAEA",
+    "dark": "#2E2723"
+   }
   },
   {
    "token": "color.heat.1",
@@ -2536,7 +2652,11 @@
    ],
    "description": "1 sesión.",
    "light": "orange.200",
-   "dark": "orange.900"
+   "dark": "orange.900",
+   "hex": {
+    "light": "#EEBFAF",
+    "dark": "#622C1A"
+   }
   },
   {
    "token": "color.heat.2",
@@ -2552,7 +2672,11 @@
    ],
    "description": "2 sesiones.",
    "light": "orange.300",
-   "dark": "orange.800"
+   "dark": "orange.800",
+   "hex": {
+    "light": "#F49275",
+    "dark": "#973112"
+   }
   },
   {
    "token": "color.heat.3",
@@ -2568,7 +2692,11 @@
    ],
    "description": "3 sesiones.",
    "light": "orange.400",
-   "dark": "orange.600"
+   "dark": "orange.600",
+   "hex": {
+    "light": "#F9673A",
+    "dark": "#CB3609"
+   }
   },
   {
    "token": "color.heat.4",
@@ -2584,7 +2712,11 @@
    ],
    "description": "Más de 3 sesiones.",
    "light": "orange.500",
-   "dark": "orange.500"
+   "dark": "orange.500",
+   "hex": {
+    "light": "#FF3B00",
+    "dark": "#FF3B00"
+   }
   },
   {
    "token": "color.heat.current",
@@ -2600,7 +2732,11 @@
    ],
    "description": "Marca la semana en curso.",
    "light": "neutral.950",
-   "dark": "neutral.50"
+   "dark": "neutral.50",
+   "hex": {
+    "light": "#15110E",
+    "dark": "#FAF7F5"
+   }
   },
   {
    "token": "color.data.1",
@@ -2616,7 +2752,11 @@
    ],
    "description": "Serie principal de un gráfico y cifra destacada sobre bg-inverse.",
    "light": "orange.500",
-   "dark": "orange.500"
+   "dark": "orange.500",
+   "hex": {
+    "light": "#FF3B00",
+    "dark": "#FF3B00"
+   }
   },
   {
    "token": "color.data.2",
@@ -2632,7 +2772,11 @@
    ],
    "description": "Segunda serie. Solo sobre bg-inverse.",
    "light": "lime.400",
-   "dark": "lime.400"
+   "dark": "lime.400",
+   "hex": {
+    "light": "#C6F24E",
+    "dark": "#C6F24E"
+   }
   }
  ],
  "textStyles": [
@@ -2703,6 +2847,17 @@
   "shadow-sm",
   "shadow-md"
  ],
+ "scale": {
+  "spacing": 4,
+  "radii": {
+   "rounded-xs": 4,
+   "rounded-sm": 12,
+   "rounded-md": 16,
+   "rounded-lg": 24,
+   "rounded-xl": 28,
+   "rounded-pill": 999
+  }
+ },
  "classes": [
   "text-primary",
   "text-secondary",
