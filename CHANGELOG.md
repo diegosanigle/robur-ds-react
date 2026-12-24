@@ -1,5 +1,12 @@
 # @robur-ds/react
 
+## 1.0.5
+
+### Patch Changes
+
+- [`04ee865`](https://github.com/diegosanigle/robur-ds-react/commit/04ee865367f923b53868e44e17804ea31565e808) Thanks [@diegosanigle](https://github.com/diegosanigle)! - Los contratos de `ConfirmSheet` y `FormLayout` dicen dos cosas que faltaban: la hoja se cierra y la
+  fila se quita a la vez, y los campos pueden ser también `Select`. No tienes que cambiar nada.
+
 ## 1.0.4
 
 ### Patch Changes
