@@ -46,6 +46,25 @@ export const Teclado: Story = {
   },
 }
 
+/** Un campo que se comprueba al salir de él. */
+function AlSalir(props: InputProps) {
+  const [error, setError] = useState('')
+  return <Input {...props} error={error} onBlur={() => setError('Escribe un nombre para el ejercicio.')} />
+}
+
+/** El error que aparece después se anuncia: la zona que avisa ya estaba en la página, vacía. */
+export const ErrorDespues: Story = {
+  render: (args) => <AlSalir {...args} />,
+  play: async ({ canvasElement }) => {
+    const live = canvasElement.querySelector<HTMLElement>('[aria-live="polite"]')!
+    await expect(live).toBeEmptyDOMElement()
+    await userEvent.tab()
+    await userEvent.tab()
+    await expect(live).toHaveTextContent('Escribe un nombre para el ejercicio.')
+    await expect(within(canvasElement).getByLabelText('Nombre del ejercicio')).toHaveAccessibleDescription('Escribe un nombre para el ejercicio.')
+  },
+}
+
 const LARGO =
   'Nombre del ejercicio tal y como quieres verlo en la biblioteca y en el historial: Electroencefalografistasupercalifragilisticoespialidosootorrinolaringologicamente'
 
@@ -55,9 +74,9 @@ function Corregible(props: InputProps) {
   return <Input {...props} error={error} onChange={() => setError('')} />
 }
 
-/** Textos largos, también sin espacios, a 320 px, un error que se vacía y una descripción puesta desde fuera. */
+/** Textos largos, también sin espacios, a 320 px, un error que se vacía, una descripción puesta desde fuera y atributos vacíos o contradictorios. */
 export const CasosLimite: Story = {
-  args: { label: LARGO, error: LARGO, hint: 'Podrás cambiarlo después.', 'aria-describedby': 'nota' },
+  args: { label: LARGO, error: LARGO, hint: 'Podrás cambiarlo después.', 'aria-describedby': 'nota', 'aria-invalid': false, id: '' },
   render: (args) => (
     <>
       <Corregible {...args} />

@@ -1,7 +1,7 @@
 import { useId } from 'react'
-import type { InputHTMLAttributes } from 'react'
+import type { ComponentProps } from 'react'
 
-export interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> {
+export interface CheckboxProps extends Omit<ComponentProps<'input'>, 'type'> {
   /** Texto visible que nombra la casilla. Obligatorio: una casilla sin etiqueta no es accesible. */
   label: string
   /** Detalle breve bajo la etiqueta. */

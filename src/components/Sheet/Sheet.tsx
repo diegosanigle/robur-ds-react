@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef } from 'react'
-import type { ReactNode } from 'react'
+import type { ReactNode, SyntheticEvent } from 'react'
 
 export interface SheetProps {
   /** La hoja está abierta. */
@@ -23,11 +23,26 @@ export function Sheet({ open, onClose, title, children }: SheetProps) {
     if (!open && element.open) element.close()
   }, [open])
 
+  // La hoja solo se cierra cuando cambia `open`: Escape avisa, y decide quien la usa.
+  function handleCancel(event: SyntheticEvent) {
+    if (event.target !== dialog.current) return
+    event.preventDefault()
+    onClose()
+  }
+
+  // A la segunda Escape seguida, Chrome cierra sin preguntar: si seguía abierta, se vuelve a abrir.
+  function handleClose() {
+    if (!open) return
+    dialog.current?.showModal()
+    onClose()
+  }
+
   return (
     <dialog
       ref={dialog}
       aria-labelledby={titleId}
-      onClose={onClose}
+      onCancel={handleCancel}
+      onClose={handleClose}
       onClick={(event) => {
         if (event.target === dialog.current) onClose()
       }}

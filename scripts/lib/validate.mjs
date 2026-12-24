@@ -33,6 +33,9 @@ const GROUPS = [
 ]
 const groupAt = (code, index) => GROUPS.find(([re]) => re.test(code.slice(Math.max(0, index - 40), index)))?.[1]
 
+// Clases que cambian el aspecto de una pieza. En `className` solo va lo que la coloca: márgenes, ancho, alineación.
+const LOOKS = /^(p[trblxyse]?|bg|text|border|rounded|shadow|ring|font)(-|$)/
+
 // Clases de medida: su valor entre corchetes tiene un paso equivalente en la escala.
 const SPACING = /^-?(p[trblxyse]?|m[trblxyse]?|gap(-[xy])?|space-[xy]|w|h|size|min-w|max-w|min-h|max-h|inset(-[xy])?|top|right|bottom|left|translate-[xy])$/
 function scaleHint(cls, data) {
@@ -126,12 +129,23 @@ export function validate(code, data, { level = 'screen' } = {}) {
       } else if (prop.type === 'enum' && value !== undefined && !prop.values.includes(value)) {
         add('invalid-value', 'error', `${name}: ${attr[1]}="${value}" no existe. Valores: ${prop.values.join(', ')}.`, m.index)
       }
+      if (prop?.required && prop.type === 'string' && value?.trim() === '') add('empty-name', 'error', `${name}: "${attr[1]}" está vacío y la pieza se queda sin nombre.`, m.index)
+      if (attr[1] === 'className' && value) {
+        const looks = value.split(/\s+/).filter((cls) => LOOKS.test(cls.split(':').pop()) && !NEUTRAL.text.test(cls.split(':').pop().replace(/^text-/, '')))
+        if (looks.length) add('piece-class', 'warning', `${name}: "${looks.join(' ')}" cambia el aspecto de la pieza, y no siempre gana a sus propias clases. Usa una variante o propón una; className es para colocarla.`, m.index)
+      }
       if (prop?.deprecated) add('deprecated-prop', 'warning', `${name}: la prop "${attr[1]}" está obsoleta.${obsolete(prop.deprecated)}`, m.index)
       if (prop && value !== undefined && prop.deprecatedValues?.[value]) add('deprecated-value', 'warning', `${name}: ${attr[1]}="${value}" está obsoleto.${obsolete(prop.deprecatedValues[value])}`, m.index)
     }
     for (const prop of piece.props.filter((p) => p.required && p.name !== 'children')) {
       if (!new RegExp(`\\s${prop.name}[=\\s/>]`).test(`${attrs} `) && !/\{\.\.\./.test(attrs)) add('missing-prop', 'error', `A ${name} le falta la prop obligatoria "${prop.name}".`, m.index)
     }
+  }
+
+  // Un botón sin texto. Se mira aparte porque el texto va entre las etiquetas, no en una prop.
+  for (const m of code.matchAll(/<([A-Z]\w*)((?:\s+[\w-]+(?:=(?:"[^"]*"|'[^']*'|\{(?:[^{}]|\{[^{}]*\})*\}))?)*)\s*(?:\/>|>\s*<\/\1>)/g)) {
+    const needsText = pieces[m[1]]?.extends === 'button' && pieces[m[1]].props.some((p) => p.name === 'children' && p.required)
+    if (needsText && !/\schildren=/.test(m[2])) add('empty-name', 'error', `${m[1]} no tiene texto: la pieza se queda sin nombre.`, m.index)
   }
 
   // 6. Reglas de composición que se pueden contar.

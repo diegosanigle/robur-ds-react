@@ -1,6 +1,6 @@
-import type { ButtonHTMLAttributes } from 'react'
+import type { ComponentProps } from 'react'
 
-export interface HeatmapCellProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
+export interface HeatmapCellProps extends Omit<ComponentProps<'button'>, 'children'> {
   /** Número de semana ISO, del 1 al 53. */
   week: number
   /** Sesiones registradas esa semana. Las anuncia la celda y, si no se pasa level, deciden el color. */

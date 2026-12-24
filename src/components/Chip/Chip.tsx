@@ -1,6 +1,6 @@
-import type { ButtonHTMLAttributes, ReactNode } from 'react'
+import type { ComponentProps, ReactNode } from 'react'
 
-export interface ChipProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+export interface ChipProps extends ComponentProps<'button'> {
   /** `default` para elegir entre opciones; `accent` para destacar una sin seleccionarla. */
   variant?: 'default' | 'accent'
   /** La opción está elegida. */

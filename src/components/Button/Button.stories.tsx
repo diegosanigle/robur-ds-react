@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect, fn, userEvent, within } from 'storybook/test'
+import { Icon } from '../Icon'
 import { Button } from './Button'
 import type { ButtonProps } from './Button'
 
@@ -34,7 +35,47 @@ export const Disabled: Story = {
   },
 }
 
-export const Loading: Story = { args: { loading: true } }
+/** Mientras carga, el botón conserva su texto: sirve igual para guardar que para borrar. */
+export const Loading: Story = {
+  args: { loading: true },
+  play: async ({ canvasElement }) => {
+    const button = within(canvasElement).getByRole('button', { name: 'Guardar sesión' })
+    await expect(button).toHaveAttribute('aria-busy', 'true')
+    await expect(button).toHaveAttribute('aria-disabled', 'true')
+  },
+}
+
+/** Junto a un botón de varias líneas, el corto no se estira en alto ni parte su palabra. */
+export const EnFila: Story = {
+  args: { variant: 'secondary', children: 'Cancelar' },
+  render: (args) => (
+    <div className="flex w-80 gap-3">
+      <Button variant="danger">Borrar la sesión y todos sus ejercicios</Button>
+      <Button {...args} />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const [long, short] = within(canvasElement).getAllByRole('button')
+    await expect(short.offsetHeight).toBeLessThan(long.offsetHeight)
+  },
+}
+
+/** Un icono delante del texto, con su hueco. */
+export const ConIcono: Story = {
+  args: {
+    children: (
+      <>
+        <Icon name="check" />
+        Guardar sesión
+      </>
+    ),
+  },
+  play: async ({ canvasElement }) => {
+    const label = within(canvasElement).getByRole('button', { name: 'Guardar sesión' }).firstElementChild!
+    await expect(getComputedStyle(label).display).toContain('flex')
+    await expect(getComputedStyle(label).columnGap).toBe('8px')
+  },
+}
 
 export const FullWidth: Story = {
   args: { fullWidth: true },
