@@ -102,6 +102,8 @@ export const CasosLimite: Story = {
 
     button.focus()
     await userEvent.keyboard('{Enter}')
+    // Con `disabled` en lugar de `aria-disabled`, un clic real no enviaría el formulario. Aquí no se
+    // ve, porque los eventos son simulados: si cambias cómo se bloquea, pruébalo a mano.
     await expect(submit).toHaveBeenCalledOnce()
     await expect(button).toHaveAttribute('aria-busy', 'true')
     // Si el botón se deshabilita, el navegador le quita el foco al volver a pintar: hay que esperar.
