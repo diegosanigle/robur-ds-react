@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { expect, fn, userEvent, within } from 'storybook/test'
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
 import { Input } from '../Input'
 import { ExerciseRow } from './ExerciseRow'
 
@@ -50,5 +50,38 @@ export const Interaccion: Story = {
     await userEvent.click(checkbox)
     await expect(checkbox).toBeChecked()
     await expect(args.onCompletedChange).toHaveBeenCalledWith(true)
+  },
+}
+
+/** Si la app no acepta el cambio, la casilla sigue diciendo lo que dicen los datos, y se puede volver a intentar. */
+export const CambioRechazado: Story = {
+  render: function Render(args) {
+    const [completed, setCompleted] = useState(false)
+    const [tries, setTries] = useState(0)
+    return (
+      <ExerciseRow
+        {...args}
+        completed={completed}
+        onCompletedChange={(next) => {
+          // Solo se acepta el segundo intento.
+          if (tries === 1) setCompleted(next)
+          setTries(tries + 1)
+          args.onCompletedChange(next)
+        }}
+      />
+    )
+  },
+  play: async ({ canvasElement, args }) => {
+    const checkbox = within(canvasElement).getByRole('checkbox', { name: 'Press de hombro' })
+    await userEvent.click(checkbox)
+    await expect(args.onCompletedChange).toHaveBeenLastCalledWith(true)
+    await waitFor(() => expect(checkbox).not.toBeChecked())
+    await userEvent.click(checkbox)
+    await expect(args.onCompletedChange).toHaveBeenLastCalledWith(true)
+    await waitFor(() => expect(checkbox).toBeChecked())
+    await userEvent.click(checkbox)
+    await expect(args.onCompletedChange).toHaveBeenLastCalledWith(false)
+    await waitFor(() => expect(checkbox).toBeChecked())
+    await expect(args.onCompletedChange).toHaveBeenCalledTimes(3)
   },
 }
