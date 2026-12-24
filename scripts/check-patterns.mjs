@@ -2,9 +2,10 @@
 // Uso: node scripts/check-patterns.mjs
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { parse } from 'react-docgen'
+import { propProblems } from './lib/contract-props.mjs'
 import { layerProblems } from './lib/layer.mjs'
 import { checkLifecycle } from './lib/lifecycle.mjs'
+import { propsFromCode } from './lib/react-meta.mjs'
 import { root } from './lib/tokens.mjs'
 
 const dir = join(root, 'src', 'patterns')
@@ -35,10 +36,9 @@ for (const name of names) {
 
   for (const problem of layerProblems(code)) fail(problem)
 
-  const doc = parse(code, { filename: `${name}.tsx` }).find((d) => d.displayName === name)
-  const inCode = Object.keys(doc?.props ?? {}).filter((p) => doc.props[p].tsType)
-  if (!same(inCode, (contract.props ?? []).map((p) => p.name))) fail(`las props del código [${inCode}] no coinciden con las del contrato`)
-  for (const prop of inCode) if (!doc.props[prop].description && prop !== 'children') fail(`la prop "${prop}" no tiene comentario`)
+  const fromCode = propsFromCode(name, code)
+  for (const problem of propProblems(fromCode, contract.props)) fail(problem)
+  for (const { prop, description } of fromCode) if (!description && prop.name !== 'children') fail(`la prop "${prop.name}" no tiene comentario`)
 }
 
 if (errors.length) {
