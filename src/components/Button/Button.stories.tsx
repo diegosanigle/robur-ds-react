@@ -64,7 +64,7 @@ export const Teclado: Story = {
 
 const submit = fn()
 
-/** Un formulario que se queda guardando: el primer envío pone el botón en `loading`. */
+/** Un formulario que se queda guardando: el botón pasa a `loading` en el propio clic, antes del envío. */
 function SavingForm(props: ButtonProps) {
   const [saving, setSaving] = useState(false)
   return (
@@ -73,16 +73,23 @@ function SavingForm(props: ButtonProps) {
       onSubmit={(event) => {
         event.preventDefault()
         submit()
-        setSaving(true)
       }}
     >
       <input aria-label="Nota" className="w-full rounded-md border border-control p-3.5" />
-      <Button {...props} type="submit" loading={saving} />
+      <Button
+        {...props}
+        type="submit"
+        loading={saving}
+        onClick={(event) => {
+          props.onClick?.(event)
+          setSaving(true)
+        }}
+      />
     </form>
   )
 }
 
-/** Texto largo a 320 px y, mientras carga, sin perder el foco ni repetir la acción. */
+/** Texto largo a 320 px. Al cargar, el formulario se envía una vez y el botón no pierde el foco. */
 export const CasosLimite: Story = {
   args: { children: 'Guardar la sesión de hoy y copiarla en el plan de la semana que viene en casa' },
   render: (args) => <SavingForm {...args} />,
@@ -95,6 +102,7 @@ export const CasosLimite: Story = {
 
     button.focus()
     await userEvent.keyboard('{Enter}')
+    await expect(submit).toHaveBeenCalledOnce()
     await expect(button).toHaveAttribute('aria-busy', 'true')
     // Si el botón se deshabilita, el navegador le quita el foco al volver a pintar: hay que esperar.
     await new Promise((done) => setTimeout(done, 100))
