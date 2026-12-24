@@ -1,8 +1,15 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["react", "typescript", "oxc"],
+  // Las respuestas guardadas de los evals se quedan como las dio el agente, con sus errores.
+  "ignorePatterns": ["evals/answers/**"],
   "rules": {
+    "no-unused-vars": ["warn", { "ignoreRestSiblings": true }],
     "react/rules-of-hooks": "error",
     "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
+  },
+  "overrides": [
+    // En scripts/ no hay React: una función llamada `use` no es un hook.
+    { "files": ["scripts/**"], "rules": { "react/rules-of-hooks": "off" } }
+  ]
 }
