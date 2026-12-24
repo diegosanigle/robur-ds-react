@@ -26,7 +26,7 @@ export function ConfirmSheet({ open, title, description, confirmLabel, onConfirm
 
   return (
     <Sheet open={open} onClose={handleClose} title={title}>
-      <p className="text-body text-secondary">{description}</p>
+      <p className="wrap-anywhere text-body text-secondary">{description}</p>
       <div className="mt-6 flex flex-col gap-3">
         <Button variant="danger" fullWidth loading={loading} onClick={onConfirm}>
           {confirmLabel}

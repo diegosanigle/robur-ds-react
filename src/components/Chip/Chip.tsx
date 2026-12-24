@@ -19,7 +19,7 @@ export function Chip({ variant = 'default', selected = false, type = 'button', c
       type={type}
       aria-pressed={selected}
       className={[
-        'inline-flex min-h-11 items-center justify-center rounded-pill border px-4',
+        'inline-flex min-h-11 max-w-full items-center justify-center rounded-pill border px-4 py-2',
         'text-control transition active:scale-95',
         'disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100',
         selected ? 'border-transparent bg-selected text-on-selected' : VARIANTS[variant],
@@ -27,7 +27,7 @@ export function Chip({ variant = 'default', selected = false, type = 'button', c
       ].join(' ')}
       {...props}
     >
-      {children}
+      <span className="min-w-0 wrap-break-word">{children}</span>
     </button>
   )
 }

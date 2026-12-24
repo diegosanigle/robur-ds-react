@@ -1,5 +1,7 @@
+import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { expect, fn, userEvent, within } from 'storybook/test'
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
+import { Button } from '../../components/Button'
 import { ConfirmSheet } from './ConfirmSheet'
 
 const meta = {
@@ -46,5 +48,43 @@ export const Interaccion: Story = {
     await expect(args.onConfirm).toHaveBeenCalledOnce()
     await userEvent.click(within(dialog).getByRole('button', { name: 'Cancelar' }))
     await expect(args.onCancel).toHaveBeenCalledOnce()
+  },
+}
+
+/** Se abre desde un botón y, al cancelar, el foco vuelve a él. Es el ejemplo de la documentación. */
+export const ConBoton: Story = {
+  tags: ['example'],
+  args: { open: false },
+  render: function Render(args) {
+    const [open, setOpen] = useState(false)
+    return (
+      <div className="p-5">
+        <Button variant="danger" onClick={() => setOpen(true)}>
+          Borrar sesión
+        </Button>
+        <ConfirmSheet {...args} open={open} onConfirm={() => setOpen(false)} onCancel={() => setOpen(false)} />
+      </div>
+    )
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const trigger = canvas.getByRole('button', { name: 'Borrar sesión' })
+    await userEvent.click(trigger)
+    const dialog = canvas.getByRole('dialog', { name: '¿Borrar esta sesión?' })
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Cancelar' }))
+    await waitFor(() => expect(dialog).not.toBeVisible())
+    await expect(trigger).toHaveFocus()
+  },
+}
+
+const LONG = 'Electroencefalografistasupercalifragilisticoespialidosootorrinolaringologicamente'
+/** Con una palabra más larga que la pantalla en cada texto. */
+export const CasosLimite: Story = {
+  args: { title: LONG, description: LONG, confirmLabel: LONG },
+  play: async ({ canvasElement }) => {
+    const dialog = within(canvasElement).getByRole('dialog')
+    await expect(dialog.scrollWidth).toBeLessThanOrEqual(dialog.clientWidth)
+    // Una palabra corta no se parte por la mitad: «Cancelar» sigue en una línea.
+    await expect(within(dialog).getByRole('button', { name: 'Cancelar' }).clientHeight).toBeLessThan(60)
   },
 }

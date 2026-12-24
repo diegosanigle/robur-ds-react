@@ -51,3 +51,17 @@ export const Interaccion: Story = {
     await expect(args.onSubmit).toHaveBeenCalledOnce()
   },
 }
+
+const LONG = 'Electroencefalografistasupercalifragilisticoespialidosootorrinolaringologicamente'
+/** En un móvil estrecho, con una palabra más larga que la pantalla en cada texto. */
+export const CasosLimite: Story = {
+  args: { title: LONG, submitLabel: LONG },
+  decorators: [(Story) => <div data-testid="caja" className="w-80"><Story /></div>],
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const box = canvas.getByTestId('caja')
+    await expect(box.scrollWidth).toBeLessThanOrEqual(box.clientWidth)
+    // Una palabra corta no se parte por la mitad: «Cancelar» sigue en una línea.
+    await expect(canvas.getByRole('button', { name: 'Cancelar' }).clientHeight).toBeLessThan(60)
+  },
+}

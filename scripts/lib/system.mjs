@@ -3,6 +3,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { parse } from 'react-docgen'
+import { parseStories } from './stories.mjs'
 import { root } from './tokens.mjs'
 
 const kebab = (name) => name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase()
@@ -24,9 +25,11 @@ function read(kind, folder, suffix) {
         kind,
         // Las descripciones de las props viven en el código: aquí se juntan con el contrato.
         propDocs: Object.fromEntries(Object.entries(doc?.props ?? {}).map(([prop, d]) => [prop, d.description ?? ''])),
-        stories: [...stories.matchAll(/^export const (\w+)/gm)].map((m) => ({
-          name: m[1],
-          id: `${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}--${kebab(m[1])}`,
+        stories: parseStories(stories).stories.map((s) => ({
+          name: s.name,
+          id: `${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}--${kebab(s.name)}`,
+          // La que enseña la documentación en vivo: tags: ['example'].
+          example: /\btags\s*:\s*\[[^\]]*['"]example['"]/.test(s.body),
         })),
       }
     })

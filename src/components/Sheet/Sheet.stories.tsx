@@ -79,6 +79,7 @@ export const Escape: Story = {
 
 /** Sin ratón: Enter la abre, el foco va a Cerrar, Enter la cierra y el foco vuelve al botón. */
 export const Teclado: Story = {
+  tags: ['example'],
   args: { open: false },
   render: function Render(args) {
     const [open, setOpen] = useState(false)

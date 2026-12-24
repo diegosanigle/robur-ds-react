@@ -51,7 +51,7 @@ export function Sheet({ open, onClose, title, children }: SheetProps) {
       <div className="p-5 pb-8">
         <div aria-hidden="true" className="mx-auto mb-2 w-9 rounded-pill border-t-4 border-default" />
         <div className="mb-3 flex items-center justify-between gap-3">
-          <h2 id={titleId} className="text-h3">
+          <h2 id={titleId} className="min-w-0 wrap-break-word text-h3">
             {title}
           </h2>
           <button

@@ -26,7 +26,7 @@ export function FormLayout({ title, children, submitLabel, onSubmit, cancelLabel
 
   return (
     <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
-      <h2 className="text-h2 text-primary">{title}</h2>
+      <h2 className="wrap-anywhere text-h2 text-primary">{title}</h2>
       <div className="flex flex-col gap-4">{children}</div>
       <div className="flex flex-col gap-2">
         <Button type="submit" fullWidth loading={submitting}>

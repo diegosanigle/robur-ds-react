@@ -42,7 +42,7 @@ export function Checkbox({ label, hint, id, className = '', ...props }: Checkbox
           <path d="M3 8.5l3.5 3.5L13 5" />
         </svg>
       </span>
-      <span className="flex flex-col">
+      <span className="flex min-w-0 flex-col wrap-break-word">
         <span id={labelId} className="text-title text-primary">
           {label}
         </span>

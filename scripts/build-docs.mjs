@@ -3,6 +3,7 @@
 // Uso: node scripts/build-docs.mjs
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { exampleStory } from './lib/docs.mjs'
 import { lifecycleNote } from './lib/lifecycle.mjs'
 import { components, patterns } from './lib/system.mjs'
 import { colorClasses, primitives, reference, resolve, root, themes, typography } from './lib/tokens.mjs'
@@ -28,6 +29,8 @@ function page(item) {
   const folder = item.kind === 'pattern' ? 'patterns' : 'components'
   const suffix = item.kind === 'pattern' ? 'pattern' : 'contract'
   const shown = item.stories.filter((s) => s.name !== 'Interaccion')
+  // En vivo, sin robar el foco: `embed` enseña la story sin ejecutar su `play`.
+  const example = exampleStory(item.stories)
   const type = (p) => (p.type === 'enum' ? p.values.map((v) => `\`${v}\``).join(' · ') : p.type)
   const figma = item.figma
     ? `## En Figma
@@ -56,7 +59,7 @@ ${
 
 ${lifecycleNote(item, version)}${safe(item.description)}
 
-<iframe class="story" src="${STORYBOOK}/iframe.html?id=${shown[0].id}&viewMode=story" title="${item.name}: ${shown[0].name}" loading="lazy"></iframe>
+<iframe class="story" src="${STORYBOOK}/iframe.html?id=${example.id}&viewMode=story&embed=true" title="${item.name}: ${example.name}" loading="lazy"></iframe>
 
 Más ejemplos en Storybook: ${shown.map((s) => `[${s.name}](${STORYBOOK}/?path=/story/${s.id})`).join(' · ')}
 

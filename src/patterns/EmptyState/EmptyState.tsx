@@ -14,10 +14,10 @@ export interface EmptyStateProps {
 export function EmptyState({ title, description, actionLabel, onAction }: EmptyStateProps) {
   return (
     <div className="flex flex-col items-center gap-2 px-5 py-8 text-center">
-      <h2 className="text-h3 text-primary">{title}</h2>
-      <p className="text-body text-secondary">{description}</p>
+      <h2 className="wrap-anywhere text-h3 text-primary">{title}</h2>
+      <p className="wrap-anywhere text-body text-secondary">{description}</p>
       {actionLabel ? (
-        <div className="mt-4">
+        <div className="mt-4 max-w-full">
           <Button onClick={onAction}>{actionLabel}</Button>
         </div>
       ) : null}
