@@ -104,3 +104,30 @@ export const Teclado: Story = {
     await expect(trigger).toHaveFocus()
   },
 }
+
+/** La hoja vive dentro de la fila que se quita: desaparece abierta, y el foco se queda en la lista. */
+export const QuitarAbierta: Story = {
+  args: { open: false },
+  render: function Render(args) {
+    const [open, setOpen] = useState(false)
+    const [row, setRow] = useState(true)
+    return (
+      <ul>
+        {row ? (
+          <li>
+            <Button onClick={() => setOpen(true)}>Ver semana</Button>
+            <Sheet {...args} open={open} onClose={() => setOpen(false)}>
+              <Button onClick={() => setRow(false)}>Quitar semana</Button>
+            </Sheet>
+          </li>
+        ) : null}
+      </ul>
+    )
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await userEvent.click(canvas.getByRole('button', { name: 'Ver semana' }))
+    await userEvent.click(canvas.getByRole('button', { name: 'Quitar semana' }))
+    await waitFor(() => expect(canvas.getByRole('list')).toHaveFocus())
+  },
+}

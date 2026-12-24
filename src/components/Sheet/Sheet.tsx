@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef } from 'react'
 import type { ReactNode, SyntheticEvent } from 'react'
+import { rememberFocus } from '../../utils/focus'
 
 export interface SheetProps {
   /** La hoja está abierta. */
@@ -14,14 +15,24 @@ export interface SheetProps {
 export function Sheet({ open, onClose, title, children }: SheetProps) {
   const dialog = useRef<HTMLDialogElement>(null)
   const titleId = useId()
+  const restoreFocus = useRef<() => void>(undefined)
 
   // <dialog> con showModal() ya atrapa el foco, cierra con Escape y devuelve el foco al cerrar.
   useEffect(() => {
     const element = dialog.current
     if (!element) return
-    if (open && !element.open) element.showModal()
-    if (!open && element.open) element.close()
+    if (open && !element.open) {
+      restoreFocus.current = rememberFocus()
+      element.showModal()
+    }
+    if (!open && element.open) {
+      element.close()
+      restoreFocus.current?.()
+      restoreFocus.current = undefined
+    }
   }, [open])
+  // Lo que no hace el navegador: si quien la abrió ya no existe, o la hoja se quita abierta, el foco se perdería.
+  useEffect(() => () => restoreFocus.current?.(), [])
 
   // La hoja solo se cierra cuando cambia `open`: Escape avisa, y decide quien la usa.
   function handleCancel(event: SyntheticEvent) {

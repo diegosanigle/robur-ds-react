@@ -1,4 +1,6 @@
+import { useEffect, useRef } from 'react'
 import { Button } from '../../components/Button'
+import { rememberFocus } from '../../utils/focus'
 
 export interface ScreenStateProps {
   /** `loading` mientras llegan los datos; `error` si no han podido llegar. */
@@ -10,6 +12,14 @@ export interface ScreenStateProps {
 }
 
 export function ScreenState({ state, message, onRetry }: ScreenStateProps) {
+  // Al reintentar, el botón desaparece con el foco puesto: se queda en la pantalla al cargar y al llegar los datos.
+  const restoreFocus = useRef<() => void>(undefined)
+  useEffect(() => () => restoreFocus.current?.(), [state])
+  function handleRetry() {
+    restoreFocus.current = rememberFocus()
+    onRetry?.()
+  }
+
   if (state === 'loading') {
     return (
       <div role="status" className="px-5 py-8 text-center text-body text-tertiary">
@@ -23,7 +33,7 @@ export function ScreenState({ state, message, onRetry }: ScreenStateProps) {
       <p className="wrap-anywhere text-body text-secondary">{message ?? 'Comprueba la conexión y vuelve a intentarlo.'}</p>
       {onRetry ? (
         <div className="mt-4">
-          <Button variant="secondary" onClick={onRetry}>
+          <Button variant="secondary" onClick={handleRetry}>
             Reintentar
           </Button>
         </div>

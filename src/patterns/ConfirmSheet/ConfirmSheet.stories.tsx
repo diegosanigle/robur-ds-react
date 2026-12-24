@@ -88,3 +88,42 @@ export const CasosLimite: Story = {
     await expect(within(dialog).getByRole('button', { name: 'Cancelar' }).clientHeight).toBeLessThan(60)
   },
 }
+
+/** Al borrar una fila, el botón que abrió la hoja desaparece con ella: el foco se queda en la lista. */
+export const BorrarFila: Story = {
+  args: { open: false },
+  render: function Render(args) {
+    const [rows, setRows] = useState(['Empuje', 'Tirón'])
+    const [target, setTarget] = useState<string>()
+    return (
+      <>
+        <ul className="flex flex-col gap-2 p-5">
+          {rows.map((row) => (
+            <li key={row}>
+              <Button variant="text" onClick={() => setTarget(row)}>{`Quitar ${row}`}</Button>
+            </li>
+          ))}
+        </ul>
+        <ConfirmSheet
+          {...args}
+          open={target !== undefined}
+          onConfirm={() => {
+            setRows(rows.filter((row) => row !== target))
+            setTarget(undefined)
+          }}
+          onCancel={() => setTarget(undefined)}
+        />
+      </>
+    )
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await userEvent.click(canvas.getByRole('button', { name: 'Quitar Tirón' }))
+    await userEvent.click(canvas.getByRole('button', { name: 'Borrar sesión' }))
+    await waitFor(() => expect(canvas.queryByRole('button', { name: 'Quitar Tirón' })).toBeNull())
+    await waitFor(() => expect(canvas.getByRole('list')).toHaveFocus())
+    // Y desde ahí se sigue con el teclado.
+    await userEvent.tab()
+    await expect(canvas.getByRole('button', { name: 'Quitar Empuje' })).toHaveFocus()
+  },
+}
