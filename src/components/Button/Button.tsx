@@ -45,7 +45,7 @@ export function Button({
       aria-disabled={loading || props['aria-disabled']}
       onClick={handleClick}
       className={[
-        'inline-flex min-h-11 items-center justify-center gap-2 rounded-pill',
+        'inline-flex min-h-11 max-w-full items-center justify-center gap-2 rounded-pill wrap-anywhere',
         'text-title transition active:scale-98',
         'disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100',
         'aria-disabled:cursor-not-allowed aria-disabled:opacity-50 aria-disabled:active:scale-100',

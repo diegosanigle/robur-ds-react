@@ -89,9 +89,12 @@ function SavingForm(props: ButtonProps) {
   )
 }
 
-/** Texto largo a 320 px. Al cargar, el formulario se envía una vez y el botón no pierde el foco. */
+/** Texto largo, también sin espacios, a 320 px. Al cargar, el formulario se envía una vez y el botón no pierde el foco. */
 export const CasosLimite: Story = {
-  args: { children: 'Guardar la sesión de hoy y copiarla en el plan de la semana que viene en casa' },
+  args: {
+    children:
+      'Guardar la sesión de hoy y copiarla en Electroencefalografistasupercalifragilisticoespialidosootorrinolaringologicamente',
+  },
   render: (args) => <SavingForm {...args} />,
   play: async ({ canvasElement, args }) => {
     submit.mockClear()

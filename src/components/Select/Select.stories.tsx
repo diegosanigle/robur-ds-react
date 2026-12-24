@@ -52,7 +52,7 @@ export const Teclado: Story = {
 }
 
 const LARGO =
-  'Nombre del ejercicio tal y como quieres verlo en la biblioteca, en el plan de cada semana y en el historial de sesiones'
+  'Nombre del ejercicio tal y como quieres verlo en la biblioteca y en el historial: Electroencefalografistasupercalifragilisticoespialidosootorrinolaringologicamente'
 
 /** Un campo cuyo error se vacía al corregirlo, como hace un formulario. */
 function Corregible(props: SelectProps) {
@@ -60,7 +60,7 @@ function Corregible(props: SelectProps) {
   return <Select {...props} error={error} onChange={() => setError('')} />
 }
 
-/** Textos largos a 320 px, un error que se vacía y una descripción puesta desde fuera. */
+/** Textos largos, también sin espacios, a 320 px, un error que se vacía y una descripción puesta desde fuera. */
 export const CasosLimite: Story = {
   args: { label: LARGO, error: LARGO, hint: 'Podrás cambiarlo después.', 'aria-describedby': 'nota' },
   render: (args) => (

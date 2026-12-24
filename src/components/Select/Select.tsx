@@ -22,7 +22,7 @@ export function Select({ label, options, placeholder, hint, error, id, className
   const message = error || hint
 
   return (
-    <div className="flex flex-col gap-1.5">
+    <div className="flex flex-col gap-1.5 wrap-anywhere">
       <label htmlFor={selectId} className="text-control text-primary">
         {label}
       </label>

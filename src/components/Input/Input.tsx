@@ -19,7 +19,7 @@ export function Input({ label, hint, error, numeric = false, id, className = '',
   const message = error || hint
 
   return (
-    <div className="flex flex-col gap-1.5">
+    <div className="flex flex-col gap-1.5 wrap-anywhere">
       <label htmlFor={inputId} className="text-control text-primary">
         {label}
       </label>
