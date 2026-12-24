@@ -68,7 +68,7 @@ export const Escape: Story = {
   },
   play: async ({ canvasElement }) => {
     closed.mockClear()
-    const sheet = within(canvasElement).getByRole<HTMLDialogElement>('dialog', { name: 'Semana 14' })
+    const sheet = await within(canvasElement).findByRole<HTMLDialogElement>('dialog', { name: 'Semana 14' })
     // Lo que lanza el navegador con Escape: primero `cancel` y, si nadie lo impide, `close`.
     if (sheet.dispatchEvent(new Event('cancel', { cancelable: true }))) sheet.close()
     await waitFor(() => expect(sheet).not.toBeVisible())

@@ -28,7 +28,7 @@ export const Default: Story = {}
 export const Loading: Story = {
   args: { loading: true },
   play: async ({ canvasElement, args }) => {
-    const dialog = within(canvasElement.ownerDocument.body).getByRole<HTMLDialogElement>('dialog', { name: '¿Borrar esta sesión?' })
+    const dialog = await within(canvasElement.ownerDocument.body).findByRole<HTMLDialogElement>('dialog', { name: '¿Borrar esta sesión?' })
     const confirm = within(dialog).getByRole('button', { name: 'Borrar sesión' })
     await expect(confirm).toHaveAttribute('aria-busy', 'true')
     await userEvent.click(confirm)
@@ -47,7 +47,7 @@ export const Loading: Story = {
 /** Comprueba que confirmar y cancelar llaman cada uno a lo suyo. */
 export const Interaccion: Story = {
   play: async ({ canvasElement, args }) => {
-    const dialog = within(canvasElement.ownerDocument.body).getByRole('dialog', { name: '¿Borrar esta sesión?' })
+    const dialog = await within(canvasElement.ownerDocument.body).findByRole('dialog', { name: '¿Borrar esta sesión?' })
     await userEvent.click(within(dialog).getByRole('button', { name: 'Borrar sesión' }))
     await expect(args.onConfirm).toHaveBeenCalledOnce()
     await userEvent.click(within(dialog).getByRole('button', { name: 'Cancelar' }))
@@ -86,7 +86,7 @@ const LONG = 'Electroencefalografistasupercalifragilisticoespialidosootorrinolar
 export const CasosLimite: Story = {
   args: { title: LONG, description: LONG, confirmLabel: LONG },
   play: async ({ canvasElement }) => {
-    const dialog = within(canvasElement).getByRole('dialog')
+    const dialog = await within(canvasElement).findByRole('dialog')
     await expect(dialog.scrollWidth).toBeLessThanOrEqual(dialog.clientWidth)
     // Una palabra corta no se parte por la mitad: «Cancelar» sigue en una línea.
     await expect(within(dialog).getByRole('button', { name: 'Cancelar' }).clientHeight).toBeLessThan(60)
@@ -138,7 +138,7 @@ export const BorrarFila: Story = {
 /** Cerrar la hoja de cualquier forma equivale a cancelar: con el botón Cerrar y con Escape. */
 export const CerrarCancela: Story = {
   play: async ({ canvasElement, args }) => {
-    const dialog = within(canvasElement.ownerDocument.body).getByRole<HTMLDialogElement>('dialog', { name: '¿Borrar esta sesión?' })
+    const dialog = await within(canvasElement.ownerDocument.body).findByRole<HTMLDialogElement>('dialog', { name: '¿Borrar esta sesión?' })
     await expect(within(dialog).getByText('Se borran también sus ejercicios y deja de contar en el heatmap.')).toBeVisible()
     await userEvent.click(within(dialog).getByRole('button', { name: 'Cerrar' }))
     await expect(args.onCancel).toHaveBeenCalledTimes(1)
