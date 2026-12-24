@@ -15,11 +15,11 @@ export interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement
   error?: string
 }
 
-export function Select({ label, options, placeholder, hint, error, id, className = '', ...props }: SelectProps) {
+export function Select({ label, options, placeholder, hint, error, id, className = '', 'aria-describedby': describedBy, ...props }: SelectProps) {
   const autoId = useId()
   const selectId = id ?? autoId
   const messageId = `${selectId}-message`
-  const message = error ?? hint
+  const message = error || hint
 
   return (
     <div className="flex flex-col gap-1.5">
@@ -30,7 +30,7 @@ export function Select({ label, options, placeholder, hint, error, id, className
         <select
           id={selectId}
           aria-invalid={error ? true : undefined}
-          aria-describedby={message ? messageId : undefined}
+          aria-describedby={[describedBy, message && messageId].filter(Boolean).join(' ') || undefined}
           className={[
             'min-h-11 w-full appearance-none rounded-md border bg-surface py-3.5 pr-11 pl-3.5 text-body text-primary shadow-sm',
             'focus:border-action focus:outline-none focus:ring-3 focus:ring-focus-ring/20',

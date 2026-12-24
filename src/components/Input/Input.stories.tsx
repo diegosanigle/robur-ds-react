@@ -1,6 +1,8 @@
+import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect, userEvent, within } from 'storybook/test'
 import { Input } from './Input'
+import type { InputProps } from './Input'
 
 const meta = {
   title: 'Componentes/Input',
@@ -41,5 +43,45 @@ export const Teclado: Story = {
     await expect(input).toHaveFocus()
     await userEvent.keyboard('Remo')
     await expect(input).toHaveValue('Remo')
+  },
+}
+
+const LARGO =
+  'Nombre del ejercicio tal y como quieres verlo en la biblioteca, en el plan de cada semana y en el historial de sesiones'
+
+/** Un campo cuyo error se vacía al corregirlo, como hace un formulario. */
+function Corregible(props: InputProps) {
+  const [error, setError] = useState(props.error)
+  return <Input {...props} error={error} onChange={() => setError('')} />
+}
+
+/** Textos largos a 320 px, un error que se vacía y una descripción puesta desde fuera. */
+export const CasosLimite: Story = {
+  args: { label: LARGO, error: LARGO, hint: 'Podrás cambiarlo después.', 'aria-describedby': 'nota' },
+  render: (args) => (
+    <>
+      <Corregible {...args} />
+      <p id="nota" className="text-sm text-secondary">
+        Solo lo ves tú.
+      </p>
+    </>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const field = canvas.getByLabelText(LARGO)
+    const box = field.closest('.w-80')!
+    await expect(box.scrollWidth).toBeLessThanOrEqual(box.clientWidth)
+
+    await expect(field).toBeInvalid()
+    await expect(field).toHaveAccessibleDescription(`Solo lo ves tú. ${LARGO}`)
+
+    await userEvent.tab()
+    await expect(field).toHaveFocus()
+    await expect(getComputedStyle(field).outlineStyle).toBe('none')
+
+    await userEvent.type(field, 'Remo')
+    await expect(field).toBeValid()
+    await expect(canvas.getByText('Podrás cambiarlo después.')).toBeVisible()
+    await expect(field).toHaveAccessibleDescription('Solo lo ves tú. Podrás cambiarlo después.')
   },
 }

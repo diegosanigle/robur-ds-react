@@ -1,6 +1,8 @@
+import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect, fn, userEvent, within } from 'storybook/test'
 import { Button } from './Button'
+import type { ButtonProps } from './Button'
 
 const meta = {
   title: 'Componentes/Button',
@@ -21,7 +23,16 @@ export const Danger: Story = { args: { variant: 'danger', children: 'Borrar sesi
 
 export const Text: Story = { args: { variant: 'text', children: 'Añadir ejercicio' } }
 
-export const Disabled: Story = { args: { disabled: true } }
+/** Un botón deshabilitado no lanza su acción. */
+export const Disabled: Story = {
+  args: { disabled: true },
+  play: async ({ canvasElement, args }) => {
+    const button = within(canvasElement).getByRole('button')
+    await expect(button).toBeDisabled()
+    button.click()
+    await expect(args.onClick).not.toHaveBeenCalled()
+  },
+}
 
 export const Loading: Story = { args: { loading: true } }
 
@@ -30,7 +41,7 @@ export const FullWidth: Story = {
   parameters: { layout: 'padded' },
 }
 
-/** Comprueba que un clic llama a `onClick` y que un botón deshabilitado no lo hace. */
+/** Comprueba que un clic llama a `onClick`. */
 export const Interaccion: Story = {
   play: async ({ canvasElement, args }) => {
     const button = within(canvasElement).getByRole('button', { name: 'Guardar sesión' })
@@ -48,5 +59,51 @@ export const Teclado: Story = {
     await userEvent.keyboard('{Enter}')
     await userEvent.keyboard(' ')
     await expect(args.onClick).toHaveBeenCalledTimes(2)
+  },
+}
+
+const submit = fn()
+
+/** Un formulario que se queda guardando: el primer envío pone el botón en `loading`. */
+function SavingForm(props: ButtonProps) {
+  const [saving, setSaving] = useState(false)
+  return (
+    <form
+      className="flex w-80 flex-col items-start gap-4"
+      onSubmit={(event) => {
+        event.preventDefault()
+        submit()
+        setSaving(true)
+      }}
+    >
+      <input aria-label="Nota" className="w-full rounded-md border border-control p-3.5" />
+      <Button {...props} type="submit" loading={saving} />
+    </form>
+  )
+}
+
+/** Texto largo a 320 px y, mientras carga, sin perder el foco ni repetir la acción. */
+export const CasosLimite: Story = {
+  args: { children: 'Guardar la sesión de hoy y copiarla en el plan de la semana que viene en casa' },
+  render: (args) => <SavingForm {...args} />,
+  play: async ({ canvasElement, args }) => {
+    submit.mockClear()
+    const canvas = within(canvasElement)
+    const button = canvas.getByRole('button')
+    await expect(button.scrollWidth).toBeLessThanOrEqual(button.clientWidth)
+    await expect(button.getBoundingClientRect().width).toBeLessThanOrEqual(320)
+
+    button.focus()
+    await userEvent.keyboard('{Enter}')
+    await expect(button).toHaveAttribute('aria-busy', 'true')
+    // Si el botón se deshabilita, el navegador le quita el foco al volver a pintar: hay que esperar.
+    await new Promise((done) => setTimeout(done, 100))
+    await expect(button).toHaveFocus()
+
+    await userEvent.dblClick(button)
+    await userEvent.keyboard('{Enter}')
+    await userEvent.type(canvas.getByLabelText('Nota'), 'Bien{Enter}')
+    await expect(args.onClick).toHaveBeenCalledOnce()
+    await expect(submit).toHaveBeenCalledOnce()
   },
 }

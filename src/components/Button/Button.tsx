@@ -1,4 +1,4 @@
-import type { ButtonHTMLAttributes, ReactNode } from 'react'
+import type { ButtonHTMLAttributes, MouseEvent, ReactNode } from 'react'
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   /** Jerarquía visual. Solo un `primary` por pantalla; `text` es una acción secundaria sin caja. */
@@ -21,26 +21,38 @@ export function Button({
   variant = 'primary',
   fullWidth = false,
   loading = false,
-  disabled = false,
   type = 'button',
   className = '',
+  onClick,
   children,
   ...props
 }: ButtonProps) {
+  // Al cargar no se usa `disabled`: le quitaría el foco a quien navega con teclado.
+  function handleClick(event: MouseEvent<HTMLButtonElement>) {
+    if (loading) {
+      event.preventDefault()
+      event.stopPropagation()
+      return
+    }
+    onClick?.(event)
+  }
+
   return (
     <button
+      {...props}
       type={type}
-      disabled={disabled || loading}
-      aria-busy={loading || undefined}
+      aria-busy={loading || props['aria-busy']}
+      aria-disabled={loading || props['aria-disabled']}
+      onClick={handleClick}
       className={[
         'inline-flex min-h-11 items-center justify-center gap-2 rounded-pill',
         'text-title transition active:scale-98',
         'disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100',
+        'aria-disabled:cursor-not-allowed aria-disabled:opacity-50 aria-disabled:active:scale-100',
         fullWidth ? 'w-full' : '',
         VARIANTS[variant],
         className,
       ].join(' ')}
-      {...props}
     >
       {loading ? 'Guardando…' : children}
     </button>

@@ -12,11 +12,11 @@ export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
   numeric?: boolean
 }
 
-export function Input({ label, hint, error, numeric = false, id, className = '', ...props }: InputProps) {
+export function Input({ label, hint, error, numeric = false, id, className = '', 'aria-describedby': describedBy, ...props }: InputProps) {
   const autoId = useId()
   const inputId = id ?? autoId
   const messageId = `${inputId}-message`
-  const message = error ?? hint
+  const message = error || hint
 
   return (
     <div className="flex flex-col gap-1.5">
@@ -27,7 +27,7 @@ export function Input({ label, hint, error, numeric = false, id, className = '',
         id={inputId}
         inputMode={numeric ? 'decimal' : undefined}
         aria-invalid={error ? true : undefined}
-        aria-describedby={message ? messageId : undefined}
+        aria-describedby={[describedBy, message && messageId].filter(Boolean).join(' ') || undefined}
         className={[
           'min-h-11 w-full rounded-md border bg-surface p-3.5 text-primary shadow-sm',
           'placeholder:text-tertiary',
