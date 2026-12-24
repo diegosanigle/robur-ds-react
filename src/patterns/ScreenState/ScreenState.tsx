@@ -14,7 +14,11 @@ export interface ScreenStateProps {
 export function ScreenState({ state, message, onRetry }: ScreenStateProps) {
   // Al reintentar, el botón desaparece con el foco puesto: se queda en la pantalla al cargar y al llegar los datos.
   const restoreFocus = useRef<() => void>(undefined)
-  useEffect(() => () => restoreFocus.current?.(), [state])
+  useEffect(() => {
+    // Si ha vuelto a fallar, el reintento ha terminado.
+    if (state === 'error') restoreFocus.current = undefined
+    return () => restoreFocus.current?.()
+  }, [state])
   function handleRetry() {
     restoreFocus.current = rememberFocus()
     onRetry?.()

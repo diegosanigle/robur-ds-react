@@ -76,3 +76,35 @@ export const Reintento: Story = {
     await expect(next).toHaveFocus()
   },
 }
+
+/** Si vuelve a fallar, el reintento ha terminado: una recarga posterior no mueve el foco de quien ya lo ha soltado. */
+export const ReintentoFallido: Story = {
+  args: { state: 'error' },
+  render: function Render(args) {
+    const [state, setState] = useState<'error' | 'loading'>('error')
+    return (
+      <ScreenState
+        {...args}
+        state={state}
+        onRetry={() => {
+          setState('loading')
+          setTimeout(() => setState('error'), 200)
+          setTimeout(() => setState('loading'), 600)
+        }}
+      />
+    )
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await userEvent.click(canvas.getByRole('button', { name: 'Reintentar' }))
+    await waitFor(() => expect(canvas.getByRole('status')).toBeVisible())
+    await waitFor(() => expect(canvas.getByRole('alert')).toBeVisible())
+    await new Promise((done) => setTimeout(done, 100))
+    await expect(document.body).not.toHaveFocus()
+    // Suelta el foco, y la pantalla vuelve a cargar sola.
+    ;(document.activeElement as HTMLElement).blur()
+    await waitFor(() => expect(canvas.getByRole('status')).toBeVisible())
+    await new Promise((done) => setTimeout(done, 100))
+    await expect(document.body).toHaveFocus()
+  },
+}
