@@ -1,5 +1,19 @@
 # @robur-ds/react
 
+## 1.0.6
+
+### Patch Changes
+
+- [`f3db574`](https://github.com/diegosanigle/robur-ds-react/commit/f3db574473c7d2d3ac0afbb97d7ced45e5960fd4) Thanks [@diegosanigle](https://github.com/diegosanigle)! - Los patrones se comportan mejor mientras algo está en curso y en los casos raros:
+
+  - `FormLayout`: con `submitting`, el botón de cancelar se deshabilita. Salir no detenía el envío.
+  - `SessionLog`: con `saving`, no llama a `onDayTypeChange` ni a `onExerciseChange`. Lo que se ve es lo que se está guardando.
+  - `Sheet` y `ConfirmSheet`: si la pantalla deja la hoja abierta, cada Escape avisa una sola vez. Antes, a la segunda, se llamaba dos veces a `onClose` o a `onCancel`.
+  - `ScreenState`: un `message` vacío enseña el texto de siempre, no un hueco.
+
+  No tienes que cambiar nada si quitas `submitting` y `saving` al terminar, también cuando el envío falla. Si no
+  los quitas, la persona no puede cancelar ni corregir.
+
 ## 1.0.5
 
 ### Patch Changes
