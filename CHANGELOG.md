@@ -1,5 +1,11 @@
 # @robur-ds/react
 
+## 1.0.8
+
+### Patch Changes
+
+- [`1720ef8`](https://github.com/diegosanigle/robur-ds-react/commit/1720ef8f143fd17f7ec5e2b1c69cb60c373cc2e0) Thanks [@diegosanigle](https://github.com/diegosanigle)! - `BarChart`: si las cifras no caben sobre sus barras, toda la gráfica pasa a miles o a millones y lo dice bajo el título («En miles»). El lector de pantalla sigue leyendo la cifra exacta.
+
 ## 1.0.7
 
 ### Patch Changes
