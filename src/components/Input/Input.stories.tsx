@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { expect, userEvent, within } from 'storybook/test'
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
 import { Input } from './Input'
 import type { InputProps } from './Input'
 
@@ -102,5 +102,39 @@ export const CasosLimite: Story = {
     await expect(field).toBeValid()
     await expect(canvas.getByText('Podrás cambiarlo después.')).toBeVisible()
     await expect(field).toHaveAccessibleDescription('Solo lo ves tú. Podrás cambiarlo después.')
+  },
+}
+
+const onCambio = fn()
+
+/** Un campo que solo acepta cifras: si la app no acepta lo escrito, el campo sigue diciendo lo que dicen los datos. */
+export const CambioRechazado: Story = {
+  render: function Render(args) {
+    const [value, setValue] = useState('')
+    return (
+      <Input
+        {...args}
+        value={value}
+        onChange={(event) => {
+          const next = event.target.value
+          onCambio(next)
+          if (/^\d*$/.test(next)) setValue(next)
+        }}
+      />
+    )
+  },
+  play: async ({ canvasElement }) => {
+    const input = within(canvasElement).getByLabelText('Nombre del ejercicio')
+    await userEvent.type(input, '1')
+    await waitFor(() => expect(input).toHaveValue('1'))
+    // La misma letra dos veces: cada intento se avisa.
+    for (const times of [2, 3]) {
+      await userEvent.type(input, 'a')
+      await expect(onCambio).toHaveBeenCalledTimes(times)
+      await expect(onCambio).toHaveBeenLastCalledWith('1a')
+      await waitFor(() => expect(input).toHaveValue('1'))
+    }
+    await userEvent.type(input, '2')
+    await waitFor(() => expect(input).toHaveValue('12'))
   },
 }

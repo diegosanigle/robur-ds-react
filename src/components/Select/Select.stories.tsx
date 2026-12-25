@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { expect, userEvent, within } from 'storybook/test'
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
 import { Select } from './Select'
 import type { SelectProps } from './Select'
 
@@ -107,5 +107,37 @@ export const CasosLimite: Story = {
     await expect(field).toBeValid()
     await expect(canvas.getByText('Podrás cambiarlo después.')).toBeVisible()
     await expect(field).toHaveAccessibleDescription('Solo lo ves tú. Podrás cambiarlo después.')
+  },
+}
+
+const onCambio = fn()
+
+/** Si la app no acepta la opción, el campo sigue diciendo lo que dicen los datos. */
+export const CambioRechazado: Story = {
+  render: function Render(args) {
+    const [value, setValue] = useState('press')
+    return (
+      <Select
+        {...args}
+        value={value}
+        onChange={(event) => {
+          const next = event.target.value
+          onCambio(next)
+          if (next !== 'sentadilla') setValue(next)
+        }}
+      />
+    )
+  },
+  play: async ({ canvasElement }) => {
+    const select = within(canvasElement).getByRole('combobox', { name: 'Ejercicio' })
+    // La misma opción dos veces: cada intento se avisa.
+    for (const times of [1, 2]) {
+      await userEvent.selectOptions(select, 'sentadilla')
+      await expect(onCambio).toHaveBeenCalledTimes(times)
+      await expect(onCambio).toHaveBeenLastCalledWith('sentadilla')
+      await waitFor(() => expect(select).toHaveValue('press'))
+    }
+    await userEvent.selectOptions(select, 'remo')
+    await waitFor(() => expect(select).toHaveValue('remo'))
   },
 }
