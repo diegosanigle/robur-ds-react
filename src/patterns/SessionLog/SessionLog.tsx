@@ -15,17 +15,25 @@ export interface SessionLogProps {
   onExerciseChange: (id: string, completed: boolean) => void
   /** Se llama al guardar la sesión. */
   onSave: () => void
-  /** El guardado está en curso. */
+  /** El guardado está en curso: no se guarda otra vez ni se aceptan cambios. */
   saving?: boolean
 }
 
 export function SessionLog({ dayTypes, dayType, onDayTypeChange, exercises, onExerciseChange, onSave, saving = false }: SessionLogProps) {
+  // Mientras se guarda, lo que se ve es lo que se está guardando: los cambios no salen de aquí.
+  function handleDayType(type: string) {
+    if (!saving) onDayTypeChange(type)
+  }
+  function handleExercise(id: string, completed: boolean) {
+    if (!saving) onExerciseChange(id, completed)
+  }
+
   return (
     <section className="flex flex-col gap-6">
       <h2 className="text-h2 text-primary">Registrar sesión</h2>
       <div role="group" aria-label="Tipo de día" className="flex flex-wrap gap-2">
         {dayTypes.map((type) => (
-          <Chip key={type} selected={type === dayType} onClick={() => onDayTypeChange(type)}>
+          <Chip key={type} selected={type === dayType} onClick={() => handleDayType(type)}>
             {type}
           </Chip>
         ))}
@@ -37,7 +45,7 @@ export function SessionLog({ dayTypes, dayType, onDayTypeChange, exercises, onEx
               name={exercise.name}
               target={exercise.target}
               completed={exercise.completed}
-              onCompletedChange={(completed) => onExerciseChange(exercise.id, completed)}
+              onCompletedChange={(completed) => handleExercise(exercise.id, completed)}
             />
           </li>
         ))}

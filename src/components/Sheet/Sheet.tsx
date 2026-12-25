@@ -37,6 +37,8 @@ export function Sheet({ open, onClose, title, children }: SheetProps) {
   // La hoja solo se cierra cuando cambia `open`: Escape avisa, y decide quien la usa.
   function handleCancel(event: SyntheticEvent) {
     if (event.target !== dialog.current) return
+    // La segunda Escape seguida no se puede impedir, y detrás llega `close`: avisa él, para no avisar dos veces.
+    if (!event.cancelable) return
     event.preventDefault()
     onClose()
   }

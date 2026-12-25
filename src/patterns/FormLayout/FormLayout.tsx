@@ -14,7 +14,7 @@ export interface FormLayoutProps {
   cancelLabel?: string
   /** Se llama al pulsar el botón de cancelar. */
   onCancel?: () => void
-  /** El envío está en curso: bloquea el botón principal. */
+  /** El envío está en curso: bloquea los dos botones. */
   submitting?: boolean
 }
 
@@ -33,7 +33,7 @@ export function FormLayout({ title, children, submitLabel, onSubmit, cancelLabel
           {submitLabel}
         </Button>
         {cancelLabel ? (
-          <Button variant="secondary" fullWidth onClick={onCancel}>
+          <Button variant="secondary" fullWidth disabled={submitting} onClick={onCancel}>
             {cancelLabel}
           </Button>
         ) : null}
