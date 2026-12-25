@@ -16,5 +16,5 @@ const VARIANTS = {
 const PADDINGS = { md: 'p-5', lg: 'p-6' }
 
 export function Card({ variant = 'surface', padding = 'md', children }: CardProps) {
-  return <div className={`rounded-lg ${PADDINGS[padding]} ${VARIANTS[variant]}`}>{children}</div>
+  return <div className={`wrap-break-word rounded-lg ${PADDINGS[padding]} ${VARIANTS[variant]}`}>{children}</div>
 }

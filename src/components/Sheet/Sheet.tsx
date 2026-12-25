@@ -16,6 +16,7 @@ export function Sheet({ open, onClose, title, children }: SheetProps) {
   const dialog = useRef<HTMLDialogElement>(null)
   const titleId = useId()
   const restoreFocus = useRef<() => void>(undefined)
+  const pressedInside = useRef(false)
 
   // <dialog> con showModal() ya atrapa el foco, cierra con Escape y devuelve el foco al cerrar.
   useEffect(() => {
@@ -56,8 +57,12 @@ export function Sheet({ open, onClose, title, children }: SheetProps) {
       aria-labelledby={titleId}
       onCancel={handleCancel}
       onClose={handleClose}
+      // Quien pulsa dentro y suelta fuera, como al seleccionar un texto, no está tocando fuera.
+      onPointerDown={(event) => {
+        pressedInside.current = event.target !== dialog.current
+      }}
       onClick={(event) => {
-        if (event.target === dialog.current) onClose()
+        if (event.target === dialog.current && !pressedInside.current) onClose()
       }}
       className="fixed inset-x-0 top-auto bottom-0 m-0 mx-auto w-full max-w-120 rounded-t-xl bg-surface text-primary shadow-md backdrop:bg-overlay"
     >

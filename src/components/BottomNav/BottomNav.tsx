@@ -21,14 +21,17 @@ export function BottomNav({ label = 'Principal', items, value }: BottomNavProps)
             aria-current={current ? 'page' : undefined}
             className={[
               'flex min-h-11 min-w-11 flex-col items-center justify-center gap-1 rounded-md px-3 py-1.5',
-              'text-label transition active:scale-95',
+              'text-center text-label transition active:scale-95',
               current ? 'bg-page text-primary' : 'text-tertiary',
             ].join(' ')}
           >
             <span aria-hidden="true" className="size-6">
               {item.icon}
             </span>
-            {item.label}
+            {/* Si aprieta, el texto ocupa también el margen del enlace antes de partir una palabra. */}
+            <span className="wrap-break-word" style={{ maxWidth: 'calc(100% + var(--spacing) * 5)' }}>
+              {item.label}
+            </span>
           </a>
         )
       })}

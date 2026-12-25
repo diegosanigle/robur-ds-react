@@ -79,3 +79,29 @@ export const Teclado: Story = {
     await expect(canvas.getByRole('button', { name: 'Quitar' })).toHaveFocus()
   },
 }
+
+const LARGO = 'Press de hombro con mancuernas en banco inclinado: electroencefalografistasupercalifragilisticoespialidosootorrinolaringologicamente'
+
+/** Título y detalle largos, también sin espacios, con cifra y dos acciones: el texto parte y lo demás se queda a la derecha. */
+export const CasosLimite: Story = {
+  args: { title: LARGO, detail: LARGO, value: '12 kg', onSelect: fn() },
+  render: (args) => (
+    <>
+      <ListRow {...args} />
+      <ListRow {...args} onSelect={undefined}>
+        <Button variant="text">Editar</Button>
+        <Button variant="text">Quitar</Button>
+      </ListRow>
+    </>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const box = canvas.getByRole('list')
+    await expect(box.scrollWidth).toBeLessThanOrEqual(box.clientWidth)
+    for (const value of canvas.getAllByText('12 kg')) {
+      const title = value.previousElementSibling!
+      await expect(title.scrollWidth).toBeLessThanOrEqual(title.clientWidth)
+      await expect(value.getBoundingClientRect().left).toBeGreaterThanOrEqual(title.getBoundingClientRect().right)
+    }
+  },
+}

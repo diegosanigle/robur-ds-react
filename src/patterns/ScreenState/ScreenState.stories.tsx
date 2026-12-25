@@ -88,8 +88,8 @@ export const ReintentoFallido: Story = {
         state={state}
         onRetry={() => {
           setState('loading')
-          setTimeout(() => setState('error'), 200)
-          setTimeout(() => setState('loading'), 600)
+          setTimeout(() => setState('error'), 500)
+          setTimeout(() => setState('loading'), 1000)
         }}
       />
     )

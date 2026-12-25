@@ -8,9 +8,9 @@ export interface CheckboxProps extends Omit<ComponentProps<'input'>, 'type'> {
   hint?: string
 }
 
-export function Checkbox({ label, hint, id, className = '', ...props }: CheckboxProps) {
+export function Checkbox({ label, hint, id, className = '', 'aria-describedby': describedBy, ...props }: CheckboxProps) {
   const autoId = useId()
-  const inputId = id ?? autoId
+  const inputId = id || autoId
   const labelId = `${inputId}-label`
   const hintId = `${inputId}-hint`
 
@@ -21,7 +21,7 @@ export function Checkbox({ label, hint, id, className = '', ...props }: Checkbox
           id={inputId}
           type="checkbox"
           aria-labelledby={labelId}
-          aria-describedby={hint ? hintId : undefined}
+          aria-describedby={[describedBy, hint && hintId].filter(Boolean).join(' ') || undefined}
           className={[
             'peer col-start-1 row-start-1 size-6 cursor-pointer appearance-none rounded-xs border border-control bg-surface',
             'checked:border-transparent checked:bg-action',

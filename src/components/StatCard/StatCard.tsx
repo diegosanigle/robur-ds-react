@@ -21,8 +21,10 @@ export function StatCard({ label, value, unit, variant = 'surface', series = 'pr
     <Card variant={variant}>
       <p className={`text-label uppercase ${inverse ? 'text-on-inverse-muted' : 'text-tertiary'}`}>{label}</p>
       <p className={`mt-2 text-h1 tabular-nums ${inverse ? SERIES[series] : ''}`}>
-        {value}
-        {unit ? <span className={`ml-1 text-title ${inverse ? 'text-on-inverse-muted' : 'text-tertiary'}`}>{unit}</span> : null}
+        <span className={`whitespace-nowrap ${unit ? 'mr-1' : ''}`}>{value}</span>
+        {/* Aquí puede partir la línea: si no caben juntas, la unidad pasa a la siguiente. */}
+        <wbr />
+        {unit ? <span className={`text-title ${inverse ? 'text-on-inverse-muted' : 'text-tertiary'}`}>{unit}</span> : null}
       </p>
     </Card>
   )

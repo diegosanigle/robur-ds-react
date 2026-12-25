@@ -34,3 +34,18 @@ export const Lectura: Story = {
     await expect(canvas.getByRole('row', { name: '45 2,8' })).toBeInTheDocument()
   },
 }
+
+const LARGO = 'Press de hombro con mancuernas en banco inclinado: electroencefalografistasupercalifragilisticoespialidosootorrinolaringologicamente'
+
+/** Un título largo parte en líneas, dos barras pueden llevar la misma etiqueta y una barra a cero no lleva cifra. */
+export const CasosLimite: Story = {
+  args: { title: LARGO, data: [{ label: 'L', value: 2 }, { label: 'L', value: 3 }, { label: 'M', value: 0 }] },
+  render: (args) => <div className="w-80"><BarChart {...args} /></div>,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const box = canvasElement.querySelector('.w-80')!
+    await expect(box.scrollWidth).toBeLessThanOrEqual(box.clientWidth)
+    await expect(canvas.getAllByRole('row').map((row) => row.textContent)).toEqual(['L2', 'L3', 'M0'])
+    await expect(canvasElement.querySelector('[aria-hidden]')).toHaveTextContent(/^23$/)
+  },
+}

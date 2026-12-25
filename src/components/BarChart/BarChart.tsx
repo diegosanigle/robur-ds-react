@@ -23,8 +23,8 @@ export function BarChart({ title, data, variant = 'surface', series = 'primary' 
       <figure aria-label={title} className="flex flex-col gap-3">
         <figcaption className={`text-title ${muted}`}>{title}</figcaption>
         <div aria-hidden="true" className="flex h-40 items-end gap-1 pt-5">
-          {data.map((d) => (
-            <div key={d.label} className="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-1">
+          {data.map((d, i) => (
+            <div key={i} className="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-1">
               <span className={`text-label tabular-nums ${muted}`}>{d.value > 0 ? number.format(d.value) : ''}</span>
               <span
                 className={`w-full shrink-0 rounded-t-xs ${SERIES[series]}`}
@@ -34,16 +34,16 @@ export function BarChart({ title, data, variant = 'surface', series = 'primary' 
           ))}
         </div>
         <div aria-hidden="true" className="flex gap-1">
-          {data.map((d) => (
-            <span key={d.label} className={`min-w-0 flex-1 truncate text-center text-label tabular-nums ${muted}`}>
+          {data.map((d, i) => (
+            <span key={i} className={`min-w-0 flex-1 truncate text-center text-label tabular-nums ${muted}`}>
               {d.label}
             </span>
           ))}
         </div>
         <table className="sr-only">
           <tbody>
-            {data.map((d) => (
-              <tr key={d.label}>
+            {data.map((d, i) => (
+              <tr key={i}>
                 <th scope="row">{d.label}</th>
                 <td>{number.format(d.value)}</td>
               </tr>

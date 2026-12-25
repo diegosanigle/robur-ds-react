@@ -47,7 +47,7 @@ export function LineChart({ title, data, variant = 'surface', series = 'primary'
             </svg>
             {points.map((p, i) => (
               <span
-                key={data[i].label}
+                key={i}
                 className={`absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-pill ${DOT[series]}`}
                 style={{ left: `${p.x}%`, top: `${p.y}%` }}
               />
@@ -61,15 +61,15 @@ export function LineChart({ title, data, variant = 'surface', series = 'primary'
           ) : null}
         </div>
         {data.length ? (
-          <div aria-hidden="true" className={`flex justify-between text-label tabular-nums ${muted}`}>
+          <div aria-hidden="true" className={`flex justify-between gap-3 text-label tabular-nums ${muted}`}>
             <span>{data[0].label}</span>
-            {data.length > 1 ? <span>{data[data.length - 1].label}</span> : null}
+            {data.length > 1 ? <span className="text-right">{data[data.length - 1].label}</span> : null}
           </div>
         ) : null}
         <table className="sr-only">
           <tbody>
-            {data.map((d) => (
-              <tr key={d.label}>
+            {data.map((d, i) => (
+              <tr key={i}>
                 <th scope="row">{d.label}</th>
                 <td>{number.format(d.value)}</td>
               </tr>
