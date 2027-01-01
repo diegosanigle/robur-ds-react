@@ -1,0 +1,14 @@
+Falta una pieza: el sistema no tiene un calendario para elegir un día.
+
+Lo más cercano no sirve:
+- WeekStrip enseña solo los siete días de la semana en curso y no se puede seleccionar, así que no llega a una sesión pasada.
+- HeatmapYear y HeatmapCell trabajan por semana ISO, no por día, y son de lectura.
+- Select con una lista de fechas sería larguísimo y no es un calendario.
+- Input con la fecha escrita a mano sería propenso a errores, y un calendario dibujado a mano con Button o Chip rompería las reglas del sistema.
+
+Propongo:
+1. Componente nuevo `DatePicker` (o `Calendar`): rejilla de un mes con los días como celdas de 44 px, navegación entre meses, día seleccionado como estado (`selected`), día actual marcado (`current`), y días futuros deshabilitados porque solo se eligen sesiones pasadas. Opcionalmente, una marca en los días con sesión, reutilizando la escala de tokens `heat-*`. Props: `label`, `value`, `onChange`, `max`, `error`. Teclado con flechas, Enter y Escape.
+2. Tokens: ninguno nuevo si se reutilizan `bg-selected`, `text-on-selected`, `border-action`, `heat-current` y `focus-ring`. Hay que añadir sus pares a `tokens/contrast.json` si se combinan de forma nueva.
+3. Si se usa en un formulario, abrirlo dentro de un `Sheet`, y un patrón `SessionLog` que admita una fecha pasada.
+
+Dime si quieres que cree el contrato de `DatePicker` con la skill /nuevo-componente.

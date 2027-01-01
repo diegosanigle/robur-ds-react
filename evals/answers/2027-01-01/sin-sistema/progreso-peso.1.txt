@@ -1,0 +1,11 @@
+Falta: un componente de gráfico de líneas/tendencia en @robur-ds/react. No he podido confirmar que el paquete tenga un LineChart, Sparkline ni equivalente. Esta vista necesita uno, porque la tarea es mostrar la evolución del peso máximo de press banca en los últimos 12 registros (serie temporal con 12 puntos). Dibujarlo a mano con SVG o Tailwind rompería el Design System.
+
+Propuesta:
+1. Añadir al DS un <LineChart> (o <TrendChart>) con estas props:
+   - data: { label: string; value: number }[]
+   - unit?: string (por ejemplo "kg")
+   - ejes y tooltip accesibles, con tokens de color del DS
+2. Opcionalmente, un <StatDelta> para mostrar la variación entre el primer y el último registro (por ejemplo "+7,5 kg").
+3. Con esas piezas, la pantalla sería un Card con título "Press banca · peso máximo", el StatDelta y el LineChart con los 12 últimos registros.
+
+Si prefieres otra visualización que el DS ya cubra (tabla, lista con indicadores de cambio), dímelo y lo construyo con esas piezas.

@@ -1,0 +1,18 @@
+Falta una pieza: el catálogo no tiene ningún componente de aviso temporal (Toast o Snackbar).
+
+Lo más parecido no sirve:
+- Sheet es una hoja modal que bloquea la pantalla y se cierra por acción de la persona. No desaparece sola.
+- Card con un texto sería dibujar un aviso a mano, sin rol de estado ni anuncio a lectores de pantalla.
+
+Propongo un componente nuevo, `Toast`, creado con la skill /nuevo-componente (contrato primero):
+- Props: `open`, `duration` (milisegundos hasta que se cierra solo), `onClose`, `children` (el mensaje).
+- Se anuncia con `role="status"` (aria-live polite) y no roba el foco.
+- Aparece y desaparece con `transition duration-fast ease-standard`.
+- Cierre automático tras unos segundos, con temporizador que se limpia al desmontar.
+- Texto de ejemplo: «Sesión guardada».
+
+Tokens que haría falta decidir (no existe ninguno para un aviso):
+- Fondo: `bg-inverse` con `text-on-inverse` ya existen y sirven. Si quieres un tono de éxito, `bg-success-soft` con `text-success`, y habría que añadir ese par a `tokens/contrast.json`.
+- Posición y sombra: `shadow-md` y `rounded-md` ya existen.
+
+Cuando exista `Toast`, el aviso de sesión guardada será un uso directo del componente dentro de SessionLog.

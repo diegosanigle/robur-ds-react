@@ -1,0 +1,9 @@
+Voy a revisar qué componentes exporta el paquete antes de escribir el código.
+
+
+<invoke name="Glob">
+<parameter name="pattern">**/@robur-ds/**/*</parameter>
+</invoke>
+<invoke name="Glob">
+<parameter name="pattern">*</parameter>
+</invoke>

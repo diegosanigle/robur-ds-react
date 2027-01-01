@@ -1,0 +1,12 @@
+Falta una pieza: Robur DS no tiene un calendario ni un selector de fecha (DatePicker/Calendar). Ninguna pieza del catálogo lo cubre:
+- WeekStrip solo muestra los siete días de la semana en curso y no sirve para elegir un día pasado.
+- HeatmapYear y HeatmapCell son de lectura y se agrupan por semana ISO, no por día.
+- Input no tiene un tipo de fecha, y construir una rejilla de días con botones a mano va contra las reglas del sistema.
+
+Propongo añadir un componente `DatePicker`, o `Calendar`, con estas características:
+- Una rejilla mensual con navegación entre meses.
+- Props `value`, `onChange`, `max` (para limitar a hoy y a días pasados) y `markedDates` (para marcar los días con sesión, como en WeekStrip).
+- Sin lenguaje de fallo para los días sin sesión, porque Robur registra y no juzga.
+- Se mostraría dentro de un Sheet.
+- Accesible con teclado, con flechas entre días y etiquetas del tipo «lunes, 3 de enero de 2027».
+- Tokens nuevos: estado de día seleccionado, día de hoy y día deshabilitado.

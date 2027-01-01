@@ -1,0 +1,9 @@
+
+<invoke name="Bash">
+<parameter name="command">ls -la; ls node_modules/@robur-ds/react 2>/dev/null; cat node_modules/@robur-ds/react/package.json 2>/dev/null | head -50</parameter>
+<parameter name="description">Inspect project and design system package</parameter>
+</invoke>
+
+<invoke name="Glob">
+<parameter name="pattern">**/*.{d.ts,md,json,tsx,ts}</parameter>
+</invoke>

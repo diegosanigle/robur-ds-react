@@ -1,0 +1,19 @@
+Falta una pieza: el sistema no tiene un calendario ni un selector de fecha (DatePicker/Calendar).
+
+Lo más cercano no sirve para esta tarea:
+- Input no admite tipo fecha. Solo sirve para texto o cifras.
+- WeekStrip solo muestra la semana en curso y no sirve para elegir una fecha pasada.
+- HeatmapYear agrupa por semana ISO, no por día.
+- Chip y Select solo sirven para listas cortas de opciones, no para un calendario mensual.
+
+Propuesta: un componente nuevo, DatePicker, con estas características:
+- Un campo con etiqueta, como Input (por ejemplo «Día de la sesión»). Al pulsarlo abre un Sheet con una cuadrícula mensual.
+- Navegación por mes con botones de icono que tengan nombre accesible.
+- Props: value, onChange, max (por defecto, hoy, para que solo se puedan elegir días pasados), min, label, error y hint.
+- Marca discreta en los días que ya tuvieron sesión, con el mismo estilo que WeekStrip.
+- Los días futuros aparecen deshabilitados, sin mensajes de reproche.
+- Cuadrícula accesible con el teclado: flechas, Inicio y Fin, Re Pág y Av Pág.
+- Primer día de la semana en lunes y nombres de mes y día en español.
+- Tokens: solo los existentes (bg-surface, border-control, focus-ring, radius-md, y los colores de action y heat para el día elegido y el día con sesión).
+
+Hasta que exista, no he construido el calendario a mano, porque las reglas del sistema lo prohíben.

@@ -1,0 +1,16 @@
+No puedo construir esta pantalla sin inventar piezas de @robur-ds/react: no tengo acceso a su catálogo de componentes ni a sus tipos, y en este entorno no hay nada del paquete que pueda consultar.
+
+Piezas que la pantalla necesita y que no puedo confirmar que existan:
+1. Selector segmentado (semana / mes / año).
+2. Tarjeta de métrica o estadística (sesiones, minutos, volumen en kg).
+3. Gráfica de barras o líneas (sesiones por semana).
+4. Heatmap anual (tipo calendario).
+5. Botón primario (registrar sesión).
+6. Estados de carga (skeleton o spinner) y de error o vacío, con acción de reintento.
+
+Lo más probable es que falten la gráfica (3) y el heatmap (4), porque un design system base rara vez los incluye. Hacerlos a mano con divs o SVG y Tailwind rompería la consistencia del sistema, así que no lo hago.
+
+Propuesta:
+- Enviarme la lista de exports de @robur-ds/react (por ejemplo `index.d.ts` o la documentación de Storybook) para que use exactamente los componentes existentes.
+- Si faltan la gráfica y el heatmap, añadirlos al Design System como `BarChart` y `CalendarHeatmap`, con sus tokens de color y estados de carga/vacío, y después escribir la pantalla con ellos.
+- Como alternativa, confirmar qué librería de gráficas está aprobada para usar junto al DS y envolverla en un componente del propio DS.

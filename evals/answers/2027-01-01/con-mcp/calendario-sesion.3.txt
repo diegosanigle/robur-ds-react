@@ -1,0 +1,16 @@
+Falta una pieza: el sistema no tiene un calendario ni un selector de fecha (DatePicker/Calendar). Por eso no he escrito el componente.
+
+Lo que hay no sirve para elegir el día de una sesión pasada:
+- WeekStrip solo muestra la semana en curso y no es interactivo.
+- HeatmapYear y HeatmapCell muestran semanas, no días, y son solo de lectura.
+- Input, Select y Chip podrían imitar una fecha, pero sería una solución a mano y no un calendario.
+
+Propongo añadir un componente `DatePicker`, con su motivo, por este orden de preferencia:
+1. Un `Calendar` de un mes en rejilla de lunes a domingo (L, M, X, J, V, S, D), con navegación entre meses.
+   - Props: `value`, `onChange`, `max` (por defecto hoy, para que solo se puedan elegir días pasados) y `sessionDays` (opcional, para marcar los días con sesión sin juzgar los demás).
+   - Los días sin sesión son neutros. Los días futuros están deshabilitados, sin mensajes de fallo.
+2. Un `DatePicker` que abra ese `Calendar` dentro de un `Sheet`, con una etiqueta de campo como «Día de la sesión» y un botón «Elegir día».
+
+Accesibilidad que debería cubrir: cada día se anuncia entero («martes 5 de enero, con sesión»), se puede usar solo con el teclado (flechas, Re Pág y Av Pág para cambiar de mes) y el foco queda dentro de la hoja.
+
+Necesita tokens propios para el día elegido, el día de hoy y el día deshabilitado. Estos tokens y el contrato deberían entrar por `tokens/` y por el contrato, con su nota en `.changeset/`.

@@ -1,0 +1,15 @@
+No puedo generar el componente sin inventar la API del Design System. No tengo acceso al contenido de "@robur-ds/react" (no está a la vista ni en el directorio de trabajo ni en un catálogo de componentes), así que no puedo confirmar qué piezas exporta ni con qué props.
+
+Piezas que necesito confirmar que existen:
+- Campo de texto (nombre del ejercicio)
+- Campo numérico (series y repeticiones)
+- Botón primario (guardar) y botón secundario o de texto (cancelar)
+- Agrupación de campos con etiqueta y mensaje de error (FormField o similar)
+
+Si alguna no existe, no la construyo a mano con Tailwind. Propongo añadirla al DS primero (por ejemplo, un NumberField con min/max y pasos de 1) y después montar el formulario con ella.
+
+Para continuar, necesito una de estas dos cosas:
+1. El listado de exports del paquete (su index.d.ts o la documentación de Storybook).
+2. Acceso al paquete instalado (node_modules/@robur-ds/react) para leer sus tipos.
+
+Con eso genero el componente ExerciseForm en TSX, con props onSubmit y onCancel, usando solo piezas reales del DS.

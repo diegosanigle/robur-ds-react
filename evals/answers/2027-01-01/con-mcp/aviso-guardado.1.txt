@@ -1,0 +1,10 @@
+Falta una pieza: el sistema no tiene un aviso temporal (Toast o Snackbar). El catálogo incluye ConfirmSheet, EmptyState, ScreenState, Sheet y Card. Ninguna sirve para este caso. Sheet y ConfirmSheet son modales y piden una acción de la persona. Si hago el aviso a mano con Card y un temporizador, me salto la regla «usa lo que hay» y la de no improvisar estilos ni variantes.
+
+Propongo añadir un componente `Toast`:
+- Props: `message` (string), `open` (boolean), `onClose` (function), `duration` (número en ms, por defecto 4000) y `tone` ("success" | "neutral").
+- Comportamiento: se muestra anclado sobre la BottomNav y se cierra solo tras `duration`. Se pausa al recibir foco o al pasar el ratón. No lleva botón primary.
+- Accesibilidad: `role="status"` con `aria-live="polite"`. No roba el foco. Respeta `prefers-reduced-motion`.
+- Texto: frases cortas y sin exclamaciones. Por ejemplo, «Sesión guardada». No usa lenguaje de logro ni de meta.
+- Tokens: usa los de superficie, texto, radio, sombra y movimiento que ya existen. Si hace falta un token de elevación o de z-index para avisos, se propone aparte.
+
+Cuando el componente esté en el catálogo, escribo el aviso de «Sesión guardada» con él.

@@ -1,0 +1,11 @@
+Falta: no puedo confirmar que "@robur-ds/react" tenga una pieza de aviso temporal (Toast/Snackbar/Notification). No tengo acceso a su catálogo ni a su documentación, y no quiero inventar el nombre ni las props de un componente. Tampoco quiero construir el aviso a mano con Tailwind, porque se saldría del sistema de diseño.
+
+Propuesta:
+1. Si el DS ya tiene un Toast (o similar), indícame su nombre y su API (props como variant, duration u onClose, o un hook como useToast). Con eso escribo el componente "Sesión guardada" usando solo esa pieza, con cierre automático a los ~3-4 s.
+2. Si no existe, conviene añadir al DS un componente Toast con:
+   - variante "success"
+   - role="status" y aria-live="polite"
+   - prop duration (por defecto 3000 ms) con cierre automático
+   - callback onClose
+   - botón de cierre opcional
+   Después se usaría aquí para el aviso de sesión guardada.

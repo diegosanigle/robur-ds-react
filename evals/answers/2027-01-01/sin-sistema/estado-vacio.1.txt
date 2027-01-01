@@ -1,0 +1,9 @@
+No puedo confirmar qué exporta "@robur-ds/react": no tengo acceso al paquete ni a su documentación en esta sesión, y no hay código del proyecto donde verlo. No voy a inventar nombres de componentes ni a maquetar a mano el estado vacío.
+
+Piezas que necesito confirmar que existen:
+- Un componente de estado vacío (p. ej. `EmptyState`) con título, descripción, ilustración o icono y una zona de acción.
+- Un botón primario (p. ej. `Button`) para la acción "Registrar sesión".
+
+Propuesta:
+- Si ambas existen, pásame sus nombres y props (o el listado de exports) y te entrego el componente `HistoryEmptyWeek` usando solo esas piezas, con el texto "Sin sesiones esta semana" y la acción "Registrar sesión" mediante un callback `onRegisterSession`.
+- Si `EmptyState` no existe, propongo añadirlo al Design System en lugar de construirlo dentro de la pantalla del historial, para que el resto de pantallas vacías (rutinas, progreso) lo reutilicen.

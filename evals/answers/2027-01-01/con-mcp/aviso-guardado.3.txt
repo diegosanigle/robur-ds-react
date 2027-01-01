@@ -1,0 +1,17 @@
+Falta una pieza: no hay ningún componente de aviso temporal (Toast o Snackbar) en Robur DS.
+
+Lo más cercano es Sheet, pero es una hoja modal anclada abajo. Bloquea la pantalla y la cierra la persona, no se cierra sola. Card no sirve tampoco: no tiene posición flotante, ni temporizador, ni anuncio a lectores de pantalla. Hacer el aviso a mano con Card y un setTimeout rompería la regla de no improvisar interfaz.
+
+Propuesta: crear un componente Toast con este contrato.
+- Props:
+  - message: string.
+  - tone: "success" | "neutral".
+  - duration: número de ms, 4000 por defecto.
+  - onDismiss: () => void.
+- Se muestra arriba de BottomNav y no bloquea la interacción.
+- Usa role="status" y aria-live="polite" para que se anuncie sin quitar el foco.
+- Se pausa al pasar el cursor o al recibir foco, y respeta prefers-reduced-motion.
+- Usa solo tokens de fondo, texto, radio, sombra y motion que ya existen.
+- Texto de ejemplo: «Sesión guardada». Sin exclamaciones y sin lenguaje de meta.
+
+Cuando exista Toast, el componente de sesión guardada será un uso directo de esa pieza.

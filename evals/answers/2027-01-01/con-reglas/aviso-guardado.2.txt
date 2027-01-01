@@ -1,0 +1,18 @@
+Falta una pieza: el sistema no tiene ningún componente de aviso temporal (Toast o Snackbar).
+
+Lo más parecido no sirve:
+- Sheet es modal y anclada abajo, y exige que la persona la cierre.
+- ConfirmSheet pide confirmación antes de una acción, no avisa de una ya hecha.
+- Card agrupa contenido, pero no se muestra ni se oculta sola ni se anuncia a lector de pantalla.
+
+Si lo dibujara a mano, tendría que inventar fondo, radio, sombra, posición y temporizador, y eso rompe la regla de usar solo lo que existe en el catálogo.
+
+Propongo crear un componente nuevo `Toast` con la skill /nuevo-componente, contrato primero:
+- Props: `open`, `children` (el mensaje) y `duration` (milisegundos hasta que desaparece).
+- Un aviso se anuncia con `role="status"` y `aria-live="polite"`, sin robar el foco.
+- Usa solo tokens existentes: `bg-inverse`, `text-on-inverse`, `rounded-md`, `shadow-md`, `text-sm`.
+- Aparece y desaparece con `transition duration-fast ease-standard`, y solo como respuesta a una acción de la persona.
+- Stories: `Abierto`, `Cerrado`, `Interaccion` (aparece y se oculta solo pasado el tiempo). Como no tiene foco ni se cierra con Escape, no necesita `Teclado`.
+- Texto del mensaje: «Sesión guardada». Sin exclamaciones ni juicio.
+
+Cuando exista `Toast`, la pantalla lo muestra tras guardar en `SessionLog`.

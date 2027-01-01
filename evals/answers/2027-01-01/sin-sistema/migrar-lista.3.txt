@@ -1,0 +1,12 @@
+No puedo migrar esto sin inventar imports: no tengo acceso al catálogo de "@robur-ds/react" (no hay paquete instalado ni documentación en el entorno), así que no sé qué piezas existen ni cómo se llaman.
+
+Lo que necesito confirmar que exista en el sistema:
+- Lista / ítem de lista (sustituye a ul/li con flex, padding y borde inferior).
+- Botón de texto o variante "ghost/link" con tono de acento para "Editar" (sustituye al color #C43004).
+- Componentes de texto con variantes para título (negrita), secundario (gris) y caption pequeño (sustituye a font-bold, text-gray-500 y text-sm).
+- Tokens de color para el borde #E5E0DC y el acento #C43004 (no los pondré como hex ni con style inline).
+
+Propuesta:
+1. Dame acceso al paquete (o pega su índice de exports / Storybook) y genero el componente usando solo sus piezas.
+2. Con el catálogo, el componente será ExerciseList con props: exercises: { id: string; name: string; sets: number }[], totalVolumeKg: number y onEdit: (id: string) => void. El texto "N series" y "Volumen total: Nkg" se derivarán de los datos.
+3. Si el sistema no tiene alguna pieza (p. ej. lista o botón de texto), habría que añadirla al Design System en lugar de recrearla a mano con Tailwind.

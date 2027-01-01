@@ -1,0 +1,9 @@
+Falta información para construir la pantalla sin inventar piezas: no tengo acceso al catálogo de "@robur-ds/react" (ni exports, ni tipos, ni documentación), y el directorio de trabajo no contiene el paquete. No puedo confirmar que existan, ni con qué API, los componentes que la pantalla necesita:
+
+- Selector del tipo de día (p. ej. SegmentedControl, RadioGroup o Select)
+- Lista de ejercicios con marcado de hecho (Checkbox, CheckboxGroup o ListItem con check)
+- Botón principal de guardar (Button)
+- Contenedor o estructura de pantalla (Screen, Stack, Card, Header)
+- Feedback tras guardar (Toast o Snackbar)
+
+Propuesta: compárteme el listado de exports de "@robur-ds/react" (o su carpeta/typings en node_modules, o el enlace a su documentación). Con eso escribo el componente usando solo piezas del sistema. Si alguna no existe, te indicaré cuál falta y qué añadir al Design System, en lugar de improvisarla con Tailwind.

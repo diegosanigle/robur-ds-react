@@ -1,0 +1,13 @@
+Falta: no tengo confirmada en "@robur-ds/react" una pieza de calendario (Calendar / DatePicker) con la que elegir un día. No he podido inspeccionar el paquete, y no voy a inventar su API ni construir la cuadrícula del calendario a mano.
+
+Propuesta: añadir al Design System un componente `DatePicker` (o `Calendar` si se quiere en línea) con:
+- value: Date | null
+- onChange: (date: Date) => void
+- maxDate: Date (para limitar a sesiones pasadas; por defecto, hoy)
+- minDate?: Date
+- locale: "es" (nombres de meses y primer día de la semana en lunes)
+- disabledDates?: Date[] o isDateDisabled?: (date: Date) => boolean
+- highlightedDates?: Date[] (para marcar días con sesiones registradas)
+- Accesibilidad: navegación con teclado, role="grid" y etiquetas aria por día.
+
+Cuando exista la pieza (o si ya existe con otro nombre, indícame cuál y su API), escribo el componente "SelectPastSessionDate" usándola con maxDate = hoy.

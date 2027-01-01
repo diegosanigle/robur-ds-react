@@ -1,0 +1,20 @@
+Falta información y, casi seguro, faltan piezas. No puedo escribir el componente sin inventar APIs.
+
+No tengo acceso al catálogo de "@robur-ds/react": en el directorio de trabajo no hay paquete, documentación ni tipos que pueda consultar. Cualquier import que escribiera (Tabs, Stat, Button, Skeleton, Alert...) sería una suposición.
+
+Piezas que la pantalla necesita y que normalmente un Design System no trae:
+1. Gráfica de barras o líneas (sesiones por semana).
+2. Heatmap anual (calendario de actividad).
+Si el DS no las tiene, no las construyo a mano con divs ni SVG.
+
+Piezas que sí esperaría, a confirmar por nombre y props:
+- Selector segmentado o Tabs (semana / mes / año).
+- Tarjeta de métrica o Stat (sesiones, minutos, volumen en kg).
+- Button (registrar sesión).
+- Skeleton o Spinner (carga).
+- Alert o EmptyState (error o sin datos).
+
+Propongo:
+1. Pegarme el índice de exports de "@robur-ds/react" (o su .d.ts, o el Storybook), y reviso qué existe de verdad.
+2. Para lo que falte (gráfica y heatmap), pedir al equipo del DS que lo añada, o aprobar una librería concreta (p. ej. Recharts para la gráfica) envuelta como componente del DS.
+3. Con eso, entrego el componente completo usando solo piezas existentes y dejando explícito lo que queda pendiente.

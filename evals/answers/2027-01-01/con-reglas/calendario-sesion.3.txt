@@ -1,0 +1,22 @@
+Falta una pieza: el sistema no tiene ningún componente para elegir una fecha en un calendario.
+
+Lo más cercano no sirve:
+- HeatmapYear / HeatmapCell: enseñan la actividad por semana ISO, no días sueltos, y no son seleccionables.
+- WeekStrip: solo cubre los siete días de la semana en curso, y una sesión pasada puede caer en cualquier mes.
+- Input: solo admite texto o cifra (`numeric`). Escribir la fecha a mano sería peor que elegirla, y no hay un tipo fecha.
+- Select: una lista de fechas pasadas sería larga y poco manejable.
+
+Hacer la cuadrícula a mano con <button> rompería la regla de no dibujar piezas nuevas fuera de un componente del sistema.
+
+Propongo:
+1. Componente nuevo `Calendar` (o `DatePicker`), creado con la skill /nuevo-componente, con contrato primero:
+   - Props: `label`, `value` (día elegido), `month` (mes visible), `min`, `max` (no se pueden elegir días futuros), `markedDays` (días con sesión, opcional).
+   - Estados: día elegido, día de hoy, día deshabilitado, día con sesión.
+   - Anatomía: cabecera con mes y año y dos botones para cambiar de mes, fila de iniciales de los días (lunes primero) y rejilla de días de 44 px como mínimo.
+   - Teclado: flechas para moverse entre días, Re Pág y Av Pág para cambiar de mes, Enter para elegir. Cada día tiene nombre accesible completo («lunes 12 de enero»).
+   - Composición: `Icon` (`chevron-right` y uno nuevo `chevron-left`) y `Button` variante `text` para cambiar de mes.
+   - Tokens: solo los existentes (`bg-selected` / `text-on-selected` para el día elegido, `border-action` para hoy, `text-tertiary` para los deshabilitados).
+2. Después, si se repite la pantalla, un patrón `SessionDatePicker`: un `Sheet` con el `Calendar` y un `Button` primario «Elegir día», que se abre desde un campo que muestra la fecha actual.
+3. Icono nuevo `chevron-left` en el juego cerrado de `Icon`, porque hoy solo existe `chevron-right`.
+
+Hasta que exista `Calendar`, no puedo entregar esta pantalla sin inventar piezas.

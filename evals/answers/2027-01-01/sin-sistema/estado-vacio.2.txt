@@ -1,0 +1,8 @@
+
+<invoke name="Glob">
+<parameter name="pattern">**/@robur-ds/**/*.{d.ts,md,json}</parameter>
+</invoke>
+<invoke name="Glob">
+<parameter name="pattern">*</parameter>
+</invoke>
+o

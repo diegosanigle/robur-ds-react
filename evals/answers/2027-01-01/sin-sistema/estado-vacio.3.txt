@@ -1,0 +1,13 @@
+No puedo confirmar qué piezas exporta "@robur-ds/react": no tengo acceso al catálogo del paquete ni a su documentación en esta sesión. Si importo componentes a ciegas, el código podría referirse a piezas que no existen.
+
+Propongo construir el estado vacío con dos piezas del Design System:
+- EmptyState (icono/ilustración, título, descripción y slot de acción).
+- Button (variante primaria) para la acción "Registrar sesión".
+
+Si EmptyState no existe en el sistema, habría que añadirlo al DS antes de usarlo, en lugar de armarlo a mano con Tailwind en la pantalla.
+
+Para generar el componente necesito una de estas dos cosas:
+1. La lista de exports de @robur-ds/react, o acceso a node_modules/@robur-ds/react.
+2. La confirmación de que EmptyState y Button existen, con sus props (por ejemplo title, description, action, variant).
+
+Con eso te entrego el componente en un único bloque tsx.

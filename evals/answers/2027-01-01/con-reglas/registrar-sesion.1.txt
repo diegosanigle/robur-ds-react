@@ -1,0 +1,14 @@
+
+<invoke name="Read">
+<parameter name="file_path">/private/var/folders/kj/ct_nggss1lz0rl9q69w2stj00000gn/T/robur-eval-92dZSo/src/patterns/SessionLog/SessionLog.pattern.json</parameter>
+</invoke>
+<invoke name="Read">
+<parameter name="file_path">/private/var/folders/kj/ct_nggss1lz0rl9q69w2stj00000gn/T/robur-eval-92dZSo/src/patterns/SessionLog/SessionLog.tsx</parameter>
+</invoke>
+
+
+
+<invoke name="Glob">
+<parameter name="pattern">src/patterns/SessionLog/*</parameter>
+<parameter name="path">/private/var/folders/kj/ct_nggss1lz0rl9q69w2stj00000gn/T/robur-eval-92dZSo</parameter>
+</invoke>

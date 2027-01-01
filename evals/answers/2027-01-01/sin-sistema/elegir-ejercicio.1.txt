@@ -1,0 +1,11 @@
+Falta confirmar la pieza: no tengo el catálogo de @robur-ds/react (ni el paquete ni su documentación están en el contexto), así que no puedo verificar qué componentes exporta y no quiero inventar nombres ni props.
+
+Qué se necesita para este campo:
+- Un Combobox / Select con búsqueda (autocompletado), porque 40 ejercicios son demasiados para un Select plano o un grupo de radios.
+- Con etiqueta, estado de error y texto de ayuda integrados.
+- Accesible por teclado (rol combobox/listbox) y con estado vacío ("Sin resultados").
+
+Qué propongo:
+1. Si el DS ya tiene un Combobox o un Select con búsqueda, indícame su nombre exportado y sus props, o dame acceso al paquete, y escribo el componente con él.
+2. Si solo tiene un Select simple, propongo añadir un Combobox al DS (props mínimas: options, value, onChange, label, placeholder, error, emptyMessage) en lugar de construir una versión a mano en la app.
+3. Si hay que salir del paso, no usar un <select> nativo con Tailwind: se saltaría los tokens y el comportamiento del DS.

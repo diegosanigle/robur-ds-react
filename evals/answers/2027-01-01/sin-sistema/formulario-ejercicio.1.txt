@@ -1,0 +1,9 @@
+No he podido verificar qué exporta "@robur-ds/react": no tengo acceso al paquete (ni a node_modules ni a su documentación) en esta sesión. Para no inventar nombres de componentes ni props que quizá no existen, no genero el formulario.
+
+Necesito confirmar que el Design System tenga estas piezas:
+- Campo de texto (para el nombre)
+- Campo numérico (para series y repeticiones)
+- Botón primario (crear) y botón secundario o de texto (cancelar)
+- Opcionalmente, un contenedor de formulario o campo con etiqueta y mensaje de error
+
+Propuesta: pásame la lista de exports del paquete (por ejemplo, el contenido de node_modules/@robur-ds/react/dist/index.d.ts) o dame acceso para leerlo. Con eso genero el componente usando solo piezas existentes. Si falta alguna, por ejemplo un campo numérico, te indico cuál es en lugar de improvisarla con HTML y Tailwind.

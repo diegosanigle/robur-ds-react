@@ -1,0 +1,86 @@
+
+<invoke name="Read">
+<parameter name="file_path">/private/var/folders/kj/ct_nggss1lz0rl9q69w2stj00000gn/T/robur-eval-HPvLwW/src/patterns/ConfirmSheet/ConfirmSheet.pattern.json</parameter>
+</invoke>
+
+<invoke name="Glob">
+<parameter name="pattern">**/ConfirmSheet*</parameter>
+</invoke>
+
+<invoke name="Glob">
+<parameter name="pattern">**/*.pattern.json</parameter>
+</invoke>
+
+<invoke name="Glob">
+<parameter name="pattern">**/*.contract.json</parameter>
+</invoke>
+
+<invoke name="Glob">
+<parameter name="pattern">**/*.tsx</parameter>
+</invoke>
+
+<invoke name="Glob">
+<parameter name="pattern">**/package.json</parameter>
+</invoke>
+
+<invoke name="Glob">
+<parameter name="pattern">**/*</parameter>
+</invoke>
+
+<invoke name="Bash">
+<parameter name="command">ls -la /private/var/folders/kj/ct_nggss1lz0rl9q69w2stj00000gn/T/robur-eval-HPvLwW</parameter>
+<parameter name="description">List working directory contents</parameter>
+</invoke>
+
+<invoke name="Grep">
+<parameter name="pattern">ConfirmSheet</parameter>
+<parameter name="path">/private/var/folders/kj/ct_nggss1lz0rl9q69w2stj00000gn/T/robur-eval-HPvLwW</parameter>
+</invoke>
+
+<invoke name="Read">
+<parameter name="file_path">/private/var/folders/kj/ct_nggss1lz0rl9q69w2stj00000gn/T/robur-eval-HPvLwW/tokens/contrast.json</parameter>
+</invoke>
+
+<invoke name="Read">
+<parameter name="file_path">/private/var/folders/kj/ct_nggss1lz0rl9q69w2stj00000gn/T/robur-eval-HPvLwW/src/index.ts</parameter>
+</invoke>
+
+
+
+<invoke name="Read">
+<parameter name="file_path">/private/var/folders/kj/ct_nggss1lz0rl9q69w2stj00000gn/T/robur-eval-HPvLwW/src/patterns/ConfirmSheet/ConfirmSheet.tsx</parameter>
+</invoke>
+
+
+
+<invoke name="Read">
+<parameter name="file_path">/private/var/folders/kj/ct_nggss1lz0rl9q69w2stj00000gn/T/robur-eval-HPvLwW/src/components/Sheet/Sheet.contract.json</parameter>
+</invoke>
+
+
+
+<invoke name="Read">
+<parameter name="file_path">/private/var/folders/kj/ct_nggss1lz0rl9q69w2stj00000gn/T/robur-eval-HPvLwW/src/components/Button/Button.contract.json</parameter>
+</invoke>
+
+
+
+<invoke name="Read">
+<parameter name="file_path">/private/var/folders/kj/ct_nggss1lz0rl9q69w2stj00000gn/T/robur-eval-HPvLwW/src/patterns/ConfirmSheet/ConfirmSheet.stories.tsx</parameter>
+</invoke>
+
+<invoke name="Read">
+<parameter name="file_path">/private/var/folders/kj/ct_nggss1lz0rl9q69w2stj00000gn/T/robur-eval-HPvLwW/src/patterns/ConfirmSheet/index.ts</parameter>
+</invoke>
+
+
+
+<invoke name="Read">
+<parameter name="file_path">/private/var/folders/kj/ct_nggss1lz0rl9q69w2stj00000gn/T/robur-eval-HPvLwW/src/patterns/ScreenState/ScreenState.pattern.json</parameter>
+</invoke>
+
+
+
+<invoke name="Read">
+<parameter name="file_path">/private/var/folders/kj/ct_nggss1lz0rl9q69w2stj00000gn/T/robur-eval-HPvLwW/src/patterns/SessionLog/SessionLog.pattern.json</parameter>
+</invoke>

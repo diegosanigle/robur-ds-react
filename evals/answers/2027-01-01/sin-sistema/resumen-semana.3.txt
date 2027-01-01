@@ -1,0 +1,22 @@
+
+<invoke name="Bash">
+<parameter name="command">cd /private/var/folders/kj/ct_nggss1lz0rl9q69w2stj00000gn/T/robur-eval-d0Y4ko && ls -la && ls node_modules/@robur-ds 2>/dev/null</parameter>
+</invoke>
+
+<invoke name="Glob">
+<parameter name="pattern">**/*robur*</parameter>
+<parameter name="path">/private/var/folders/kj/ct_nggss1lz0rl9q69w2stj00000gn/T/robur-eval-d0Y4ko</parameter>
+</invoke>
+
+<invoke name="Glob">
+<parameter name="pattern">**/*.{md,json,d.ts}</parameter>
+<parameter name="path">/private/var/folders/kj/ct_nggss1lz0rl9q69w2stj00000gn/T/robur-eval-d0Y4ko</parameter>
+</invoke>
+
+<invoke name="Bash">
+<parameter name="command">npm view @robur-ds/react --json 2>&1 | head -50</parameter>
+</invoke>
+
+<invoke name="Bash">
+<parameter name="command">cat ~/.claude/projects/-private-var-folders-kj-ct-nggss1lz0rl9q69w2stj00000gn-T-robur-eval-d0Y4ko/memory/MEMORY.md 2>/dev/null</parameter>
+</invoke>

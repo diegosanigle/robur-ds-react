@@ -1,0 +1,15 @@
+Falta: un selector de fecha en calendario (DatePicker / Calendar).
+
+El catálogo no tiene ninguna pieza que deje elegir un día concreto del pasado:
+- WeekStrip solo muestra los siete días de la semana en curso y no es seleccionable.
+- HeatmapYear y HeatmapCell trabajan por semana ISO, no por día, y sirven para ver, no para elegir.
+- Input no tiene modo fecha (solo texto o cifra) y Select no es un calendario.
+- Ningún patrón cubre "elegir fecha". SessionLog registra una sesión, pero no dice en qué día.
+
+No lo monto a mano con botones ni rejillas propias.
+
+Propongo:
+1. Componente nuevo `Calendar`: rejilla de un mes, con navegación entre meses y un día seleccionable (`value`, `onChange`, `max` para bloquear días futuros, `sessions` para marcar los días con sesión, como hace WeekStrip). Usaría tokens existentes: `bg-selected` y `text-on-selected` para el día elegido, `border-control` y `rounded-md`. Cada día mediría 44 px como mínimo y tendría story `Teclado` (flechas, Inicio/Fin, Re Pág/Av Pág).
+2. Después, un patrón `DatePickerSheet`, que combina `Sheet` + `Calendar` + `Button` («Elegir día»), para usarlo desde el registro de una sesión pasada.
+
+Necesito tu decisión sobre si `Calendar` debe permitir elegir meses y años lejanos o solo el año en curso y el anterior.

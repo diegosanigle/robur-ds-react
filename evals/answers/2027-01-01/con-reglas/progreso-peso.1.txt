@@ -1,0 +1,29 @@
+
+<invoke name="Read">
+<parameter name="file_path">/private/var/folders/kj/ct_nggss1lz0rl9q69w2stj00000gn/T/robur-eval-klDQU7/src/components/LineChart/LineChart.contract.json</parameter>
+</invoke>
+
+<invoke name="Glob">
+<parameter name="pattern">src/components/LineChart/*</parameter>
+<parameter name="path">/private/var/folders/kj/ct_nggss1lz0rl9q69w2stj00000gn/T/robur-eval-klDQU7</parameter>
+</invoke>
+
+<invoke name="Glob">
+<parameter name="pattern">src/patterns/ScreenState/*</parameter>
+<parameter name="path">/private/var/folders/kj/ct_nggss1lz0rl9q69w2stj00000gn/T/robur-eval-klDQU7</parameter>
+</invoke>
+
+<invoke name="Glob">
+<parameter name="pattern">src/patterns/EmptyState/*</parameter>
+<parameter name="path">/private/var/folders/kj/ct_nggss1lz0rl9q69w2stj00000gn/T/robur-eval-klDQU7</parameter>
+</invoke>
+
+<invoke name="Glob">
+<parameter name="pattern">src/components/StatCard/*</parameter>
+<parameter name="path">/private/var/folders/kj/ct_nggss1lz0rl9q69w2stj00000gn/T/robur-eval-klDQU7</parameter>
+</invoke>
+
+<invoke name="Glob">
+<parameter name="pattern">**/*</parameter>
+<parameter name="path">/private/var/folders/kj/ct_nggss1lz0rl9q69w2stj00000gn/T/robur-eval-klDQU7</parameter>
+</invoke>

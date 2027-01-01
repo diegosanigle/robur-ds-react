@@ -1,0 +1,11 @@
+Falta: no tengo acceso al catálogo de "@robur-ds/react" (no hay ni el paquete ni su documentación en el entorno), así que no puedo confirmar que exista un componente de gráfico de líneas o tendencia. Esta tarea necesita uno, y dibujarlo a mano con SVG o Tailwind rompería el Design System.
+
+Propuesta:
+1. Añadir al DS un componente `LineChart` (o `TrendChart`) con:
+   - `data: { label: string; value: number }[]`
+   - `unit?: string` (por ejemplo "kg")
+   - ejes y tooltip con los tokens del DS
+   - estado vacío y estado de carga
+2. Una vez exista (o si ya existe con otro nombre, indícamelo), el componente `BenchPressMaxTrend` quedaría así:
+   - Recibe los últimos 12 registros de peso máximo en press banca.
+   - Los pasa a `LineChart` dentro de una `Card` del DS, con un título y el cambio total (último registro menos el primero) en kg.

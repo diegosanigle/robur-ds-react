@@ -1,0 +1,17 @@
+Falta una pieza: el sistema no tiene un aviso temporal (Toast o Snackbar). Ni los componentes ni los patrones cubren un mensaje que aparece solo y desaparece solo. Sheet es modal y exige que la persona lo cierre, y ScreenState y EmptyState son estados de pantalla, no avisos. No lo dibujo a mano.
+
+Propongo:
+
+1. Componente nuevo `Toast`, con contrato antes que código (skill /nuevo-componente).
+   - Props: `open`, `children` (el texto), `duration` (ms hasta que se cierra, por defecto unos 4000), `onClose`.
+   - Variantes: `default` (bg-inverse, text-on-inverse) y `success` (bg-success-soft, text-success). Un aviso de guardado usaría `success`.
+   - Accesibilidad: `role="status"` con `aria-live="polite"`, para que se anuncie sin quitar el foco. No lleva botón obligatorio. Si el tiempo se acorta o desaparece sin que se pueda leer, debe haber una forma de pausarlo con foco o al pasar el puntero.
+   - Movimiento: entrada y salida con `transition duration-fast ease-standard`, solo como respuesta a la acción de guardar.
+   - Tokens: con los existentes basta (`bg-inverse`, `text-on-inverse`, `rounded-md`, `shadow-md`, `text-sm`). No hace falta ninguno nuevo.
+   - Stories: `Default`, `Success`, `Interaccion` (aparece y se cierra solo pasado el tiempo) y `Teclado`.
+
+2. Texto sugerido para el aviso: «Sesión guardada». Sin exclamaciones y sin lenguaje de meta.
+
+3. Cuando exista `Toast`, el aviso de esta tarea será un componente de pocas líneas que lo use con `open` controlado por el estado de guardado de `SessionLog`.
+
+Dime si apruebas el componente y lo creo siguiendo /nuevo-componente.

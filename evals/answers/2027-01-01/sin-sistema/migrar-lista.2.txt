@@ -1,0 +1,10 @@
+Voy a comprobar qué piezas exporta `@robur-ds/react` antes de escribir el componente.
+
+
+<invoke name="Glob">
+<parameter name="pattern">**/@robur-ds/**/package.json</parameter>
+</invoke>
+
+<invoke name="Glob">
+<parameter name="pattern">*</parameter>
+</invoke>

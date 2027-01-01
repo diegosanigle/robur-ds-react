@@ -1,0 +1,10 @@
+Falta una pieza: el sistema no tiene un aviso temporal (Toast o Snackbar). El catálogo no incluye ningún componente que se muestre y desaparezca solo. Tampoco hay tokens de motion ni de superficie pensados para un aviso flotante. Por eso no lo he construido a mano con un <div> y estilos propios.
+
+Propongo añadir un componente `Toast` al Design System:
+- Props: `message` (string), `open` (boolean), `onClose` (function) y `duration` (número, por defecto unos 4000 ms).
+- Se ancla abajo, sobre BottomNav, y usa `role="status"` con `aria-live="polite"`. No roba el foco.
+- Se cierra solo tras `duration`. Con `prefers-reduced-motion` aparece y desaparece sin animación.
+- Usa solo tokens existentes de fondo, texto, radio, sombra y motion.
+- Texto de ejemplo: «Sesión guardada». Sin exclamaciones y sin lenguaje de meta ni de juicio.
+
+Mientras tanto, la confirmación de guardado puede ir dentro de SessionLog. No propongo ninguna alternativa con piezas que no están pensadas para esto.
