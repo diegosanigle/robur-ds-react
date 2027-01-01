@@ -53,7 +53,7 @@ export function Button({
       onClick={handleClick}
       className={[
         'inline-flex h-fit min-h-11 max-w-full items-center justify-center rounded-pill',
-        'text-title transition active:scale-98',
+        'text-title transition duration-fast ease-standard active:scale-98',
         'disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100',
         'aria-disabled:cursor-not-allowed aria-disabled:opacity-50 aria-disabled:active:scale-100',
         fullWidth ? 'w-full' : '',

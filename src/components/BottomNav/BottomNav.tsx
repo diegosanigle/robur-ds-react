@@ -21,7 +21,7 @@ export function BottomNav({ label = 'Principal', items, value }: BottomNavProps)
             aria-current={current ? 'page' : undefined}
             className={[
               'flex min-h-11 min-w-11 flex-col items-center justify-center gap-1 rounded-md px-3 py-1.5',
-              'text-center text-label transition active:scale-95',
+              'text-center text-label transition duration-fast ease-standard active:scale-95',
               current ? 'bg-page text-primary' : 'text-tertiary',
             ].join(' ')}
           >

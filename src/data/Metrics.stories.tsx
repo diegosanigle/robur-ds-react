@@ -20,11 +20,34 @@ const Section = ({ title, children }: { title: string; children: React.ReactNode
 
 const number = (value: number | null | undefined) => (value === null || value === undefined ? '—' : value.toLocaleString('es-ES', { useGrouping: true }))
 
+// Lo que va mal, con su motivo y su siguiente paso. Lo calcula npm run metrics.
+const actions = metrics.actions as { metric: string; reason: string; action: string }[]
+
 /** La última medición del sistema. Se actualiza con `npm run metrics`; ningún número se escribe a mano. */
 export const Resumen: Story = {
   render: () => (
     <div className="flex max-w-240 flex-col gap-8">
       <p className="text-sm text-tertiary">Medición del {metrics.date}</p>
+      <section className="flex flex-col gap-4">
+        <h2 className="text-h3 text-primary">Qué hacer ahora</h2>
+        {actions.length ? (
+          <ul className="flex flex-col gap-4">
+            {actions.map(({ metric, reason, action }) => (
+              <li key={metric}>
+                <Card>
+                  <p className="text-title">{metric}</p>
+                  <p className="text-sm text-secondary">{reason}</p>
+                  <p className="text-sm text-secondary">
+                    Siguiente paso: <code className="wrap-break-word text-primary">{action}</code>
+                  </p>
+                </Card>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="text-sm text-secondary">Nada: ninguna métrica pide un cambio.</p>
+        )}
+      </section>
       <Section title="Tamaño del sistema">
         <StatCard variant="inverse" label="Componentes" value={number(metrics.system.components)} />
         <StatCard label="Patrones" value={number(metrics.system.patterns)} />

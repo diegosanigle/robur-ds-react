@@ -52,7 +52,7 @@ export function Tabs({ label, tabs, value, onChange, children }: TabsProps) {
               tabIndex={i === Math.max(index, 0) ? 0 : -1}
               onClick={() => onChange(tab.value)}
               className={[
-                'min-h-11 min-w-0 flex-1 wrap-break-word rounded-pill px-2 py-1 text-control transition active:scale-95',
+                'min-h-11 min-w-0 flex-1 wrap-break-word rounded-pill px-2 py-1 text-control transition duration-fast ease-standard active:scale-95',
                 active ? 'bg-selected text-on-selected' : 'text-tertiary',
               ].join(' ')}
             >

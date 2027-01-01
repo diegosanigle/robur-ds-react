@@ -76,7 +76,7 @@ export function Sheet({ open, onClose, title, children }: SheetProps) {
             type="button"
             aria-label="Cerrar"
             onClick={onClose}
-            className="grid size-11 shrink-0 place-items-center rounded-pill text-tertiary transition active:scale-95"
+            className="grid size-11 shrink-0 place-items-center rounded-pill text-tertiary transition duration-fast ease-standard active:scale-95"
           >
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" className="size-6">
               <path d="M6 6l12 12M18 6L6 18" />

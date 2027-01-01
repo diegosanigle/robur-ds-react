@@ -31,7 +31,7 @@ export function ListRow({ title, detail, value, onSelect, children }: ListRowPro
         <button
           type="button"
           onClick={onSelect}
-          className="flex min-h-11 min-w-0 flex-1 items-center gap-3 py-3.5 text-left transition active:scale-99"
+          className="flex min-h-11 min-w-0 flex-1 items-center gap-3 py-3.5 text-left transition duration-fast ease-standard active:scale-99"
         >
           {content}
           {children ? null : (

@@ -23,7 +23,7 @@ export function HeatmapCell({ week, sessions, level, rest = false, current = fal
       type={type}
       aria-label={`Semana ${week}, ${detail}${current ? ', semana actual' : ''}`}
       className={[
-        'aspect-square min-h-3.5 rounded-xs transition-transform active:scale-95',
+        'aspect-square min-h-3.5 rounded-xs transition-transform duration-fast ease-standard active:scale-95',
         rest ? 'border border-dashed border-control bg-surface' : LEVELS[Math.min(Math.max(Math.round(level ?? sessions), 0), 4)],
         current ? 'outline-2 outline-offset-2 outline-heat-current focus-visible:outline-focus-ring' : '',
         className,
